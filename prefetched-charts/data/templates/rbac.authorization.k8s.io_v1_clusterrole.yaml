@@ -265,6 +265,13 @@ rules:
   - update
   - watch
 - apiGroups:
+  - dataconnecthub.opendatahub.io
+  resources:
+  - dataconnectservices
+  verbs:
+  - get
+  - list
+- apiGroups:
   - dataregistry.opendatahub.io
   resources:
   - connections
@@ -391,6 +398,36 @@ rules:
   - patch
   - update
   - watch
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resourceNames:
+  - dc-controller-dataconnecthub-admin-role
+  - dc-controller-dataconnecthub-editor-role
+  - dc-controller-dataconnecthub-viewer-role
+  resources:
+  - clusterroles
+  verbs:
+  - escalate
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resourceNames:
+  - dc-controller-manager-role
+  resources:
+  - clusterroles
+  verbs:
+  - bind
+  - escalate
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resourceNames:
+  - dch-flight-service-secret-access
+  - dch-read
+  - dch-read-write
+  - dch-rest-service-secret-access
+  resources:
+  - clusterroles
+  verbs:
+  - bind
 - apiGroups:
   - rbac.authorization.k8s.io
   resourceNames:

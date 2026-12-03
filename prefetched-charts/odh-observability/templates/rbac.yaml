@@ -190,7 +190,7 @@ rules:
   # OLMv0 installed CSV version lookup
   - apiGroups: ["operators.coreos.com"]
     resources: ["clusterserviceversions"]
-    verbs: ["list"]
+    verbs: ["list", "watch"]
   # OLMv1 operator installation status (read-only, for precondition checks)
   - apiGroups: ["olm.operatorframework.io"]
     resources: ["clusterextensions"]
