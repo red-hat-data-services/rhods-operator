@@ -27,6 +27,12 @@ spec:
       inferenceGateway:
         url: http://inference-gateway.default.svc:8000
       prometheusURL: http://prometheus.default.svc.cluster.local:9090
+      # To query OpenShift cluster monitoring instead, turn on prometheusAuth
+      # (off by default). It uses the service account token and OpenShift's
+      # service CA, and needs an https URL. Grant the async-processor service
+      # account cluster-monitoring-view; the operator does not create that binding.
+      # prometheusURL: https://thanos-querier.openshift-monitoring.svc:9091
+      # prometheusAuth: {}
       sql:
         # Per-replica SQL pool cap for the Batch Gateway processor.
         # Omit to use the chart default (8). An explicit 0 is passed through

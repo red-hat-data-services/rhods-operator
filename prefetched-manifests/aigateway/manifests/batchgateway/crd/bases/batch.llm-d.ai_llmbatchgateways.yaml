@@ -1050,6 +1050,29 @@ spec:
                               type: string
                             type: object
                         type: object
+                      prometheusAuth:
+                        description: |-
+                          PrometheusAuth authenticates gate metrics queries to a Prometheus API
+                          that requires it, such as OpenShift's Thanos Querier. Off when omitted.
+                          Setting it, even empty ({}), turns authentication on and requires an
+                          https:// prometheusURL.
+                        properties:
+                          bearerTokenFile:
+                            description: |-
+                              BearerTokenFile is the path to a file holding the bearer token sent with
+                              every Prometheus query. It is re-read on each request, so rotated tokens apply.
+                              Defaults to /var/run/secrets/kubernetes.io/serviceaccount/token.
+                            maxLength: 4096
+                            minLength: 1
+                            type: string
+                          caCertFile:
+                            description: |-
+                              CACertFile is the path to a PEM CA bundle used to verify the Prometheus server.
+                              Defaults to /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt.
+                            maxLength: 4096
+                            minLength: 1
+                            type: string
+                        type: object
                       prometheusCacheTTL:
                         description: PrometheusCacheTTL is the cache duration for
                           Prometheus query results (e.g. "30s").
@@ -1420,6 +1443,10 @@ spec:
                     - message: asyncConfig.redis and asyncConfig.sql are mutually
                         exclusive
                       rule: '!(has(self.redis) && has(self.sql))'
+                    - message: prometheusURL must use https:// when prometheusAuth
+                        is set
+                      rule: '!has(self.prometheusAuth) || (has(self.prometheusURL)
+                        && self.prometheusURL.lowerAscii().startsWith(''https://''))'
                   config:
                     description: Config holds fine-grained processor configuration.
                     properties:
