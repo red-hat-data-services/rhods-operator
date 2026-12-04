@@ -1,0 +1,130 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: evalhub-collection-software-v1
+  labels:
+    trustyai.opendatahub.io/evalhub-collection-type: system
+    trustyai.opendatahub.io/evalhub-collection-name: software-v1
+data:
+  software-v1.yaml: |
+    id: software-v1
+    curation_order: 0
+    name: Software v1
+
+    description: >
+      Evaluates non-agentic code generation on competitive-programming problems with LiveCodeBench v6.
+
+    domains:
+      - software
+
+    tasks:
+      - code_generation
+
+    modalities:
+      - text
+
+    evaluation_targets:
+      - model
+
+    tags:
+      - software
+      - code-generation
+      - execution
+      - bare-model
+      - lighteval
+      - standard
+
+    pass_criteria:
+      threshold: 0.25
+
+    benchmarks:
+      # LightEval metric keys and sampling controls still require runtime verification.
+      # Existing parameters are retained; they do not establish repeated seeded runs.
+      - id: lcb:codegeneration_v6
+        provider_id: lighteval
+        weight: 1
+        primary_score:
+          metric: lcb:codegeneration_v6.codegen_pass@1
+          lower_is_better: false
+        pass_criteria:
+          threshold: 0.25
+        parameters:
+          apply_chat_template: true
+          num_fewshot: 0
+          num_samples: 3
+          pass_at_k: 1
+
+    documentation:
+      purpose: >-
+        Diagnose competitive-programming code generation. Generated code may be executed for
+        scoring, without returning execution feedback to the model.
+      selection:
+      - provider_id: lighteval
+        benchmark_id: lcb:codegeneration_v6
+        rationale: LiveCodeBench v6 contributes competitive-programming code generation.
+      scoring:
+        rows:
+        - provider_id: lighteval
+          benchmark_id: lcb:codegeneration_v6
+          metric: lcb:codegeneration_v6.codegen_pass@1
+          lower_is_better: false
+          weight: 1
+          threshold: 0.25
+        units: >-
+          Primary scores are interpreted as fractions on a 0-1 scale for these targets. Verify actual
+          emitted units; metric names and catalog agreement alone do not establish them.
+        aggregation: >-
+          Use raw score for higher-is-better metrics and 1 - raw score for lower-is-better metrics, then
+          take the weighted mean. The configured aggregate threshold is a diagnostic target.
+        weight_rationale: >-
+          LiveCodeBench is the only benchmark and receives the full weight.
+        threshold_provenance: >-
+          The collection uses the LiveCodeBench pass threshold.
+        collection_threshold: 0.25
+      runtime:
+        rows:
+        - provider_id: lighteval
+          benchmark_id: lcb:codegeneration_v6
+          configured_parameters:
+            apply_chat_template: true
+            num_fewshot: 0
+            num_samples: 3
+            pass_at_k: 1
+        choices:
+        - >-
+          LiveCodeBench retains apply_chat_template=true, num_fewshot=0, num_samples=3, and pass_at_k=1.
+          The intended zero-shot sampling profile is retained, but the review reports these controls are
+          not all consumed by the inspected LightEval path.
+        verification_status: >-
+          Configured values document intent, not measured execution. No model evaluations were run as
+          part of this configuration change. Unspecified settings remain deployment or provider/task defaults,
+          not a pinned reproducibility contract.
+      limitations:
+      - >-
+        A fixed LiveCodeBench v6 release does not establish that problems postdate the evaluated model
+        knowledge cutoff or exclude training contamination.
+      - >-
+        Provider runtime definitions must be distinguished from real benchmark evidence: configured local
+        simulator commands do not validate benchmark execution. Repository YAML documentation is not currently
+        persisted or exposed as a documentation field by the service API.
+      unresolved_inputs:
+      - Verify LiveCodeBench result keys and actual sampling behavior against the deployed adapter.
+      - >-
+        Record the actual adapter image, task/dataset revisions, selection policy, and relevant model/generation
+        settings with real run results; no missing identifiers or settings are fabricated here.
+      provenance:
+      - path: config/providers/lighteval.yaml
+        supports: >-
+          Declared benchmark IDs, metrics, directions, provider defaults, and runtime configuration; not
+          proof of deployed behavior.
+      - path: config/collections/software-v1.yaml
+        supports: >-
+          Executable benchmark selection, weights, thresholds, parameters, and current curation_order;
+          documentation mirrors those settings.
+      - source: Collection review summarized in the pull request description
+        supports: >-
+          Scoring limitations and review-reported adapter/task concerns; deployed-image equivalence was
+          not established.
+      - source: Implementation plan in the pull request description
+        supports: >-
+          Approved membership, runtime-input choices, diagnostic interpretation.
