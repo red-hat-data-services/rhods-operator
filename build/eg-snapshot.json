@@ -1,0 +1,470 @@
+{
+  "odh-kf-notebook-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-kf-notebook-controller-rhel9@sha256:684decfe49ecf8f6584cd5b0bffdf364cebea0a4d3bf04e4e1e4eaf3b9808d3c",
+    "git.url": "https://github.com/red-hat-data-services/kubeflow",
+    "git.commit": "902074ce8d431180a35b54f7829060e398224cd6",
+    "image_tag": "on-pr-2025"
+  },
+  "odh-notebook-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-notebook-controller-rhel9@sha256:6c07334ae13b8eea16a5979050d55640681ff38b9bfae20914c7175e4f17c4c1",
+    "git.url": "https://github.com/red-hat-data-services/kubeflow",
+    "git.commit": "902074ce8d431180a35b54f7829060e398224cd6",
+    "image_tag": "on-pr-2025"
+  },
+  "odh-workbenches-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbenches-controller-rhel9@sha256:fcc813e1791abf218e860a948029ef0cff03f444321dd8887e15aa45f3897e1c",
+    "git.url": "https://github.com/red-hat-data-services/workbenches",
+    "git.commit": "3b1896ae4540ba752689dc53c6f20b79530a6273",
+    "image_tag": "on-pr-211"
+  },
+  "odh-workbenches-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbenches-operator-rhel9@sha256:3044d22ba8ce877be754412933bff9639ceda28c5ac7c840fa381ca78d0821d9",
+    "git.url": "https://github.com/red-hat-data-services/workbenches-operator",
+    "git.commit": "44836df78d658b0820aea66fb08073893b3ae02a",
+    "image_tag": "on-pr-309"
+  },
+  "odh-model-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-model-controller-rhel9@sha256:884ce947cdffc4eb898ed1a6b9a6ad100913c6e76bbd3ced6b2753c7788ca26b",
+    "git.url": "https://github.com/red-hat-data-services/odh-model-controller",
+    "git.commit": "cd8afb44f121b850808f7fd1d9605826d73036cc",
+    "image_tag": "on-pr-1884"
+  },
+  "odh-model-serving-api-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-model-serving-api-rhel9@sha256:7f0d4ed5f41efdf660f1829355e5b19431512dcdeff4f817f1cd3a39eec510d8",
+    "git.url": "https://github.com/red-hat-data-services/odh-model-controller",
+    "git.commit": "cd8afb44f121b850808f7fd1d9605826d73036cc",
+    "image_tag": "on-pr-1884"
+  },
+  "odh-data-science-pipelines-operator-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-science-pipelines-operator-controller-rhel9@sha256:6095413aaa6d51cb33531a0570320e1666fbd40946c506b105b212d6d54e22ea",
+    "git.url": "https://github.com/red-hat-data-services/data-science-pipelines-operator",
+    "git.commit": "07ad44896a0a4454ae46e58dcb5beb20b39ab875",
+    "image_tag": "on-pr-1318"
+  },
+  "odh-kuberay-operator-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-kuberay-operator-controller-rhel9@sha256:1f3240da6cee5c09eb633ea3493dced9f9fbee90bafcbbe9dc5e4e9cae87c814",
+    "git.url": "https://github.com/red-hat-data-services/kuberay",
+    "git.commit": "2c9e7659215f5ba825b809762b92e27bf18cb55f",
+    "image_tag": "on-pr-1769"
+  },
+  "odh-pipeline-runtime-datascience-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-datascience-cpu-py312-rhel9@sha256:e9f2038233893b18677256cf66b7ff0760f314bc393d9968cba2120484462279",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "fdb70aa6ef666ad0d91b8240cbcbcf20e424c672",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-minimal-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-minimal-cpu-py312-rhel9@sha256:2647118edf44946abf901df1ac805bd1bcd472d0abf71e8e9223a8fda8468930",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-pytorch-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:ffc26e36a1b885fe00a62ac8915a7c0a370e3df3529e22a317dc5fcfb10c717f",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312-rhel9@sha256:c0fd35b424765ac9709ead09ec10b3a7889046985d8fa8b489a22d1822ca6cdc",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-pytorch-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-pytorch-rocm-py312-rhel9@sha256:0ca9e26632069fb2019b3159261746ffbeee7533f1ea9408cd453b63e2776814",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "ae1493fcd2a457f6e3158bb7fdae8e977a2eaec6",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-tensorflow-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-tensorflow-cuda-py312-rhel9@sha256:001d9dc3e9432a4039ef606f4f8636ebbd54f5bc0144f9b21b1866ce9e345ac3",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-pipeline-runtime-tensorflow-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipeline-runtime-tensorflow-rocm-py312-rhel9@sha256:426cd76fdd005d49b8f63caf683fedbeb8bb0d02a442756acfe05d792e15f5b8",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "ae1493fcd2a457f6e3158bb7fdae8e977a2eaec6",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-wb-jupyter-pytorch-llmcompressor-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-pytorch-llmcompressor-cuda-py312-rhel9@sha256:5ddeb08e0b7edf0ed19a80c6e9730c9841f79104445d2b3947f91a8193fd16dc",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-codeserver-datascience-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9@sha256:cc3921192849cf83a05fdb9a2f59f1c1df08a9104be2a67add27f67f8d2f8eaf",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-datascience-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-datascience-cpu-py312-rhel9@sha256:eeb406b9b757dcd66592d67f8ca720388d94ad6f03cd623090631bed8c5a5f52",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "fdb70aa6ef666ad0d91b8240cbcbcf20e424c672",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-minimal-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9@sha256:8297e5e73e14271ab0d6c6918bc6a19fc572cbe2b82a22056b02b44e0afc13f2",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "94ced0ac6924c157c458ea4980fba58a10e6014d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-minimal-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-minimal-cuda-py312-rhel9@sha256:68484ebba6f296778c3ae03e6a00c72a9002f3291c4c893bb4d1225572bead6c",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-minimal-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-minimal-rocm-py312-rhel9@sha256:90fd05d2de24930356a49700f6743e5c48acdc3f51317d862d19193e1842298c",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-pytorch-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-pytorch-cuda-py312-rhel9@sha256:94e8dc89513f7591dcefcd70f6354e361568e428678677abc538897fba41f6fd",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-pytorch-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-pytorch-rocm-py312-rhel9@sha256:f5955d7f404f3a8c541cb6ae85636e75a10d0a8e46bfbcadc83843344e465813",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "ae1493fcd2a457f6e3158bb7fdae8e977a2eaec6",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-tensorflow-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-tensorflow-cuda-py312-rhel9@sha256:f00a3dea8be455a582be611251f07e11fab5456f950a44b8773312bdfebec94d",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-tensorflow-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-tensorflow-rocm-py312-rhel9@sha256:9936922594649791f15cfdf5649e1fef98d3ffe5bc6bcccb065c5e3b54216265",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "ae1493fcd2a457f6e3158bb7fdae8e977a2eaec6",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-trustyai-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-trustyai-cpu-py312-rhel9@sha256:b2b4bf604d004a146875c2a4c085eaa515d5977adbbf01848d697bf2f30a8209",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "d166d9466c0d29f39bf79173a5f4859ec6d7605c",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-codeserver-minimal-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-codeserver-minimal-cpu-py312-rhel9@sha256:f658adacb5d6bf6b8d8187f426fc0f7f098decaea0d954ec3d37bcb94c0eda10",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "6f7af574e1b867659ba0dd095b6a8070bccb662d",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-workbench-jupyter-universal-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-workbench-jupyter-universal-cpu-py312-rhel9@sha256:0f7e5c3b80ec2b6acfe491f7706aea470c8d9b105ecd9f04950bd202fee9bad8",
+    "git.url": "https://github.com/red-hat-data-services/notebooks",
+    "git.commit": "f34ea9d3ee6de81dd466eb1c6ccb1a48e5accda5",
+    "image_tag": "on-pr-3581"
+  },
+  "odh-data-science-pipelines-argo-argoexec-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-science-pipelines-argo-argoexec-rhel9@sha256:9b5c350673c3824c3e9a5119cfdb841917e69a6b8b67c5fce97df17441328942",
+    "git.url": "https://github.com/red-hat-data-services/argo-workflows",
+    "git.commit": "0ea205066d36677503a163726dfcef88a7bf5dc7",
+    "image_tag": "on-pr-993"
+  },
+  "odh-data-science-pipelines-argo-workflowcontroller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-science-pipelines-argo-workflowcontroller-rhel9@sha256:fb8a34a325701e12ac41035577b033188b48f69f024f414a27f9c471cf71d4d6",
+    "git.url": "https://github.com/red-hat-data-services/argo-workflows",
+    "git.commit": "0ea205066d36677503a163726dfcef88a7bf5dc7",
+    "image_tag": "on-pr-993"
+  },
+  "odh-mlmd-grpc-server-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-mlmd-grpc-server-rhel9@sha256:6b30453d5c719a7efbc5d70721bc77ecafc89d076a7fb816d210d7a17c0f947e",
+    "git.url": "https://github.com/red-hat-data-services/ml-metadata",
+    "git.commit": "2a6376324e024091cb1c8cff8cb02b386ee07b60",
+    "image_tag": "on-pr-1364"
+  },
+  "odh-th-torch-cpu-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-th-torch-cpu-py312-rhel9@sha256:bea6163dc0b8aea70c3f16335c051be89986aad421b8b980b7fbb6ba7c80cafe",
+    "git.url": "https://github.com/red-hat-data-services/distributed-workloads",
+    "git.commit": "7661eb1427251aaf9a6389cd48665b6720c30db7",
+    "image_tag": "on-pr-1569"
+  },
+  "odh-th-torch-cuda-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-th-torch-cuda-py312-rhel9@sha256:24f0f343c9c595214b03c58a5c623a365197f1f9ebc89d38bd5454686db72968",
+    "git.url": "https://github.com/red-hat-data-services/distributed-workloads",
+    "git.commit": "7661eb1427251aaf9a6389cd48665b6720c30db7",
+    "image_tag": "on-pr-1569"
+  },
+  "odh-th-torch-rocm-py312-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-th-torch-rocm-py312-rhel9@sha256:e9d35f426deda815a4174bead1d4bef5222300ead42c4cbd1bb722fdb7ead3bb",
+    "git.url": "https://github.com/red-hat-data-services/distributed-workloads",
+    "git.commit": "7661eb1427251aaf9a6389cd48665b6720c30db7",
+    "image_tag": "on-pr-1569"
+  },
+  "odh-model-metadata-collection-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-model-metadata-collection-rhel9@sha256:7a184c5e35b04ccf0ca6daa92f2ea63f32d244af428f464ac6171dcdbe8c64b1",
+    "git.url": "https://github.com/red-hat-data-services/model-metadata-collection",
+    "git.commit": "5d0fd397211223eec24ef025862e0a6fa6fd4695",
+    "image_tag": "on-pr-548"
+  },
+  "odh-model-performance-data-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-model-performance-data-rhel9@sha256:9f25502638f29c184f2644a02ffe927af263595d6a8e97c379e185b160318d86",
+    "git.url": "https://github.com/red-hat-data-services/models-perf-benchmark-data",
+    "git.commit": "92f6b9bd6543edb449607081c4816ac28e5dd48d",
+    "image_tag": "on-pr-303"
+  },
+  "odh-ogx-k8s-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-ogx-k8s-operator-rhel9@sha256:5629e2cf11ada1035073b55174e3316e8e15138737c9a652b2b6c88fa7934a2d",
+    "git.url": "https://github.com/red-hat-data-services/ogx-k8s-operator",
+    "git.commit": "7b9a73b4a541f8b3cdcc835581575beb81ddaa96",
+    "image_tag": "on-pr-617"
+  },
+  "odh-ogx-module-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-ogx-module-operator-rhel9@sha256:8acdb585b0c7d5e0299366c583f46092f5423ff03e7cb7b92cd6f17a5918ba31",
+    "git.url": "https://github.com/red-hat-data-services/ogx-k8s-operator",
+    "git.commit": "7b9a73b4a541f8b3cdcc835581575beb81ddaa96",
+    "image_tag": "on-pr-617"
+  },
+  "odh-feast-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-feast-operator-rhel9@sha256:6d8f626b4140b976856f8060819f2fd6d13e8d007bb30c0c47379fb44a3c014c",
+    "git.url": "https://github.com/red-hat-data-services/feast",
+    "git.commit": "aae03d866071a7abb31c62116304cef3c7690a7a",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-feature-server-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-feature-server-rhel9@sha256:232ac95f57e00e3551934440f70f1b92157ac5184a1395aaf6a91bee9849196d",
+    "git.url": "https://github.com/red-hat-data-services/feast",
+    "git.commit": "aae03d866071a7abb31c62116304cef3c7690a7a",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-feast-mcp-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-feast-mcp-rhel9@sha256:d65637aa29336ae9bf558f26d99000fd4f766b6a6dd89f4680aa07764fbb99cd",
+    "git.url": "https://github.com/red-hat-data-services/feast",
+    "git.commit": "dcf6365c730e9faeaa1918d5c9a4f6836827effc",
+    "image_tag": "on-pr-727"
+  },
+  "odh-built-in-detector-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-built-in-detector-rhel9@sha256:adefb9e7570045888a1e20771e77434696af56c709deeb5b96927a8a20213cea",
+    "git.url": "https://github.com/red-hat-data-services/guardrails-detectors",
+    "git.commit": "6388199c47b61e699780e7d8d428eae126d47932",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-guardrails-detector-huggingface-runtime-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-guardrails-detector-huggingface-runtime-rhel9@sha256:d615ed2a2f48a3a76a23b65e6156c6b6d8ef0b61911487dc56b30e31a79833d4",
+    "git.url": "https://github.com/red-hat-data-services/guardrails-detectors",
+    "git.commit": "983793dd16564966fe4449fe2259539d7259d233",
+    "image_tag": "on-pr-642"
+  },
+  "odh-trustyai-garak-lls-provider-dsp-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-trustyai-garak-lls-provider-dsp-rhel9@sha256:ed290f8307f85a97dc4f75461e38856d2c4fb40b396548fab0a1c292747d4269",
+    "git.url": "https://github.com/red-hat-data-services/llama-stack-provider-trustyai-garak",
+    "git.commit": "a1e70435d9e7b095ee440405c4ed471286100596",
+    "image_tag": "on-pr-936"
+  },
+  "odh-kube-auth-proxy-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-kube-auth-proxy-rhel9@sha256:54fde8e33c38a68530e6449c24635c0c6d6e2e266f841092fb1fa50434e22e08",
+    "git.url": "https://github.com/red-hat-data-services/kube-auth-proxy",
+    "git.commit": "8e9a6a1087fcbcdc1f4466624bf06fbeed361e2c",
+    "image_tag": "on-pr-516"
+  },
+  "odh-trustyai-nemo-guardrails-server-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-trustyai-nemo-guardrails-server-rhel9@sha256:2837bbc09bcd7ea6e901deb9bbe2aa5f2255c5f9ec95417626cbedb63dd3ebfd",
+    "git.url": "https://github.com/red-hat-data-services/NeMo-Guardrails",
+    "git.commit": "5e4267452325d612fd4f8e5f8709ddfbd9083adb",
+    "image_tag": "on-pr-492"
+  },
+  "odh-mlflow-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-mlflow-operator-rhel9@sha256:7b59db901b00dbb872dfc8c9367a53406e7c504cbe1fb968edce7115e0ed04d3",
+    "git.url": "https://github.com/red-hat-data-services/mlflow-operator",
+    "git.commit": "bdb2b9e10fbe0db232d02bcbe009039a896951fd",
+    "image_tag": "on-pr-776"
+  },
+  "odh-mlflow-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-mlflow-rhel9@sha256:b5393f685c62a57671ad3caf2215d2dde4ed9b534d37eae97b4853dc703c3e64",
+    "git.url": "https://github.com/red-hat-data-services/mlflow",
+    "git.commit": "38f01aa36ff6c61a9b54a40b0f075b604cbd614b",
+    "image_tag": "on-pr-921"
+  },
+  "odh-llm-d-router-disagg-sidecar-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-llm-d-router-disagg-sidecar-rhel9@sha256:c11b289990f5123cfd4a702948ea39b3fbae0ad578c9d8a5846492dd99f4490c",
+    "git.url": "https://github.com/red-hat-data-services/llm-d-router",
+    "git.commit": "48b37faee9ea0cf0e520415c2e7179b48088b352",
+    "image_tag": "on-pr-142"
+  },
+  "odh-llm-d-router-endpoint-picker-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-llm-d-router-endpoint-picker-rhel9@sha256:fbc7c702c170ad9c3c4a279f23f096134ad4e07d66484760d54a7cecd2fc5ce3",
+    "git.url": "https://github.com/red-hat-data-services/llm-d-router",
+    "git.commit": "48b37faee9ea0cf0e520415c2e7179b48088b352",
+    "image_tag": "on-pr-142"
+  },
+  "odh-cli-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-cli-rhel9@sha256:97ba09322e2786cffbef188f7c561a3dd620995d6e9cada44076a110f9c181bc",
+    "git.url": "https://github.com/red-hat-data-services/odh-cli",
+    "git.commit": "15d769b93c788439124ed276226d15c7dfe6265d",
+    "image_tag": "on-pr-615"
+  },
+  "odh-eval-hub-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-eval-hub-rhel9@sha256:6c49c0a5bf225efe8e01607270416283a56281805f772adf635709ea2de00f34",
+    "git.url": "https://github.com/red-hat-data-services/eval-hub",
+    "git.commit": "ddb30ac1d3308f6835743726068155efa9754be9",
+    "image_tag": "on-pr-544"
+  },
+  "odh-ai-gateway-payload-processing-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-ai-gateway-payload-processing-rhel9@sha256:147d7f0e52f19eebb0666786133681fa1ea12c3a9dd20c42621c3a115c2c754c",
+    "git.url": "https://github.com/red-hat-data-services/ai-gateway-payload-processing",
+    "git.commit": "1df8b1c1a8bea763de294917bf2c2cb49b479409",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-automl-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-automl-rhel9@sha256:dbd9801eac367b7ee3ccb009a03c8032b8fccb59193e4c0b0a601842cf38d88d",
+    "git.url": "https://github.com/red-hat-data-services/pipelines-components",
+    "git.commit": "8a30abb7b9916901122a969c9d58499643056f87",
+    "image_tag": "on-pr-341"
+  },
+  "odh-autorag-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-autorag-rhel9@sha256:652089316120b52996474d11c525a9732361e652660dd8796ddd38507c26959e",
+    "git.url": "https://github.com/red-hat-data-services/pipelines-components",
+    "git.commit": "8a30abb7b9916901122a969c9d58499643056f87",
+    "image_tag": "on-pr-341"
+  },
+  "odh-pipelines-components-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-pipelines-components-rhel9@sha256:2f1eb8be35d7d25b8cbce3320818592c3bf068a71834077032750cb43328a54a",
+    "git.url": "https://github.com/red-hat-data-services/pipelines-components",
+    "git.commit": "8a30abb7b9916901122a969c9d58499643056f87",
+    "image_tag": "on-pr-341"
+  },
+  "odh-autorag-inference-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-autorag-inference-rhel9@sha256:f0853eeebb255734923a3937134c931c5388902119f073c9581e1d587c2fb81d",
+    "git.url": "https://github.com/red-hat-data-services/pipelines-components",
+    "git.commit": "8a30abb7b9916901122a969c9d58499643056f87",
+    "image_tag": "on-pr-341"
+  },
+  "odh-kube-rbac-proxy-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-kube-rbac-proxy-rhel9@sha256:dd8ae74f1d6ca619983d986cf2b53ff610deacd514379dd935026e11332259f8",
+    "git.url": "https://github.com/red-hat-data-services/kube-rbac-proxy",
+    "git.commit": "399c46ec8588eb17d592d4c7df7097b94c23f1c6",
+    "image_tag": "on-pr-237"
+  },
+  "odh-llm-d-async-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-llm-d-async-rhel9@sha256:81cc647e409a0f6f89b0f05db63197aec69b1ea26c4f32bf68b14a3870ff8568",
+    "git.url": "https://github.com/red-hat-data-services/llm-d-async",
+    "git.commit": "555b49dc2a77c1e7f973aa524eebf3999414789e",
+    "image_tag": "on-pr-139"
+  },
+  "odh-mcp-lifecycle-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-mcp-lifecycle-operator-rhel9@sha256:a399b29a7adbd9ca76892d1f3dabcefa7f8f89faaf152472fbd6e50e730afde9",
+    "git.url": "https://github.com/red-hat-data-services/mcp-lifecycle-operator",
+    "git.commit": "116417ffb544e3ea20261a8cc9b03100e0ef5eda",
+    "image_tag": "on-pr-138"
+  },
+  "odh-mcp-lifecycle-module-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-mcp-lifecycle-module-operator-rhel9@sha256:d17c0fe30f146835fa7c703f81f4d69f2f53f7e0d18e470cd3f6b5823faa61ba",
+    "git.url": "https://github.com/red-hat-data-services/mcp-lifecycle-module-operator",
+    "git.commit": "a0c035738d11bf5a263d68b5a8f518603871d3fb",
+    "image_tag": "on-pr-117"
+  },
+  "odh-openshell-cli-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-openshell-cli-rhel9@sha256:97719da3e3b5dfb683a1bc8f3d0d1d4de78b6b86a6fde2119762be382808b795",
+    "git.url": "https://github.com/red-hat-data-services/openshell",
+    "git.commit": "f07da1a51a62c8c3cbe9360181868629e1cfa886",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-openshell-gateway-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-openshell-gateway-rhel9@sha256:bc75fa476d43c1efd97c028d7b97621b7c4a42b85cca9ecced5436a0a7e2d01e",
+    "git.url": "https://github.com/red-hat-data-services/openshell",
+    "git.commit": "f07da1a51a62c8c3cbe9360181868629e1cfa886",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-openshell-sandbox-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-openshell-sandbox-rhel9@sha256:93efd5ac937e35dfb22028e55cc22ac204b12d3dc84a2c2c64393095cea44703",
+    "git.url": "https://github.com/red-hat-data-services/openshell",
+    "git.commit": "f07da1a51a62c8c3cbe9360181868629e1cfa886",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-openshell-supervisor-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-openshell-supervisor-rhel9@sha256:acfdb72d25fd76393b9f82a127ea1fde9be48cfdb5961943eabaa34a1ec06ddd",
+    "git.url": "https://github.com/red-hat-data-services/openshell",
+    "git.commit": "f07da1a51a62c8c3cbe9360181868629e1cfa886",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-observability-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-observability-rhel9@sha256:b4db4c5549f36f5db222831050afe10e2f02d6f221535818c987f16268bb770d",
+    "git.url": "https://github.com/red-hat-data-services/odh-observability",
+    "git.commit": "ffd46d3b0ee69d3458c7825f2f02e5f78d733d13",
+    "image_tag": "on-pr-118"
+  },
+  "odh-data-connect-hub-flight-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-connect-hub-flight-rhel9@sha256:be0d591de10fc19f1253a84d36e9b293c7e6f3a25e6aed8280f08aa5af08b606",
+    "git.url": "https://github.com/red-hat-data-services/data-connect-hub",
+    "git.commit": "b18045076e757cb80f2ccc4ed469bb5b7ec5dd5c",
+    "image_tag": "on-pr-91"
+  },
+  "odh-data-connect-hub-rest-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-connect-hub-rest-rhel9@sha256:878b05752f54b57e5762748e42d617a475d99d71337cdfce292b3034a96794e3",
+    "git.url": "https://github.com/red-hat-data-services/data-connect-hub",
+    "git.commit": "b18045076e757cb80f2ccc4ed469bb5b7ec5dd5c",
+    "image_tag": "on-pr-91"
+  },
+  "odh-data-connect-hub-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-data-connect-hub-controller-rhel9@sha256:085e0d07f36523f55acb4cda9af803e1d32bfa8508e664ddb3c1ac2345dc2213",
+    "git.url": "https://github.com/red-hat-data-services/data-connect-hub",
+    "git.commit": "b18045076e757cb80f2ccc4ed469bb5b7ec5dd5c",
+    "image_tag": "on-pr-91"
+  },
+  "odh-trustyai-service-py-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-trustyai-service-py-rhel9@sha256:b85b5cf0f019d126b61d7b9cdfd530c3d1e298e076840549c2a46b398c323eb8",
+    "git.url": "https://github.com/red-hat-data-services/trustyai-service",
+    "git.commit": "b34ce769c301eddf752a164fc7ca084f27601f90",
+    "image_tag": "on-pr-301"
+  },
+  "odh-ai-gateway-controller-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-ai-gateway-controller-rhel9@sha256:e5e45aab81b415dfafda934863f9547404b2a55c58938a96a09db5a254822fae",
+    "git.url": "https://github.com/red-hat-data-services/ai-gateway-controller",
+    "git.commit": "47a808ef4e01f026c33fe102aafe1cb5c7db8832",
+    "image_tag": "on-pr-81"
+  },
+  "odh-ray-module-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-ray-module-operator-rhel9@sha256:7872769e75b31db0772e127ad8b6cb86d87006014bd27be40b1f271e48ae9402",
+    "git.url": "https://github.com/red-hat-data-services/ray-module-operator",
+    "git.commit": "c9dd8f96566edfb5b462a29c71e16f126c5adbc2",
+    "image_tag": "on-pr-69"
+  },
+  "odh-praxis-ai-grid-enrollment-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-praxis-ai-grid-enrollment-rhel9@sha256:84d8121b1b2fa49e1c58095e5b6bf8df4be4cbfa709706a69d4e861f00a06492",
+    "git.url": "https://github.com/red-hat-data-services/praxis-ai-grid-operator",
+    "git.commit": "c9c3d90ad7b5e796bcdbfbec43243b96c83aa390",
+    "image_tag": "on-pr-65"
+  },
+  "odh-praxis-ai-grid-gateway-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-praxis-ai-grid-gateway-rhel9@sha256:0a6bc44231b2f1b93ecd09ee9ae380d07ed295f9d1b3a45875b0685818826800",
+    "git.url": "https://github.com/red-hat-data-services/praxis-ai-grid-operator",
+    "git.commit": "c9c3d90ad7b5e796bcdbfbec43243b96c83aa390",
+    "image_tag": "on-pr-65"
+  },
+  "odh-praxis-ai-grid-operator-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-praxis-ai-grid-operator-rhel9@sha256:e708702a13322ea4c577b60ebd2f5e70f253f594b32920566238cabfbedd84f7",
+    "git.url": "https://github.com/red-hat-data-services/praxis-ai-grid-operator",
+    "git.commit": "c9c3d90ad7b5e796bcdbfbec43243b96c83aa390",
+    "image_tag": "on-pr-65"
+  },
+  "odh-openshell-dashboard-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-openshell-dashboard-rhel9@sha256:3e74c34249b0d1b42ccb281a7a898bb4558a2b1d81f5ac24a990db21ec580481",
+    "git.url": "https://github.com/red-hat-data-services/openshell-dashboard",
+    "git.commit": "2ca4d0c461363cce991933b521838aedd617a1c1",
+    "image_tag": "on-pr-115"
+  },
+  "odh-eval-hub-inspectai-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-eval-hub-inspectai-rhel9@sha256:a296a7551ec3da46cfa2f9ad412f0c49aa763d3c09eee1e63107020041b3d729",
+    "git.url": "https://github.com/red-hat-data-services/eval-hub-contrib",
+    "git.commit": "fdffec4e3ebd30fbd8fcc8e631743550e951e565",
+    "image_tag": "rhoai-3.7-ea.1"
+  },
+  "odh-eval-hub-lighteval-v3-7-ea-1": {
+    "image": "quay.io/rhoai/odh-eval-hub-lighteval-rhel9@sha256:450bb480df454b31e4661d389664c79151307bed58639b0b96ff1bfbf2d49016",
+    "git.url": "https://github.com/red-hat-data-services/eval-hub-contrib",
+    "git.commit": "fdffec4e3ebd30fbd8fcc8e631743550e951e565",
+    "image_tag": "rhoai-3.7-ea.1"
+  }
+}
