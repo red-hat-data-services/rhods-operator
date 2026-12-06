@@ -22,6 +22,7 @@ metadata:
       && target_branch.startsWith("eg-")
       && ("build/operands-map.yaml".pathChanged()
           || event_title.startsWith("early-gate:"))
+      && konflux_cluster == "stone-prod-p02"
   labels:
     appstudio.openshift.io/application: rhoai-early-gate
     appstudio.openshift.io/component: rhods-operator-eg
