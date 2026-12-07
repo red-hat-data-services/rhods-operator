@@ -63,6 +63,16 @@ spec:
                 - Managed
                 - Removed
                 type: string
+              podMonitor:
+                default: Managed
+                description: |-
+                  PodMonitor controls automatic UWM monitoring for Ray workloads.
+                  Removed deletes existing owned PodMonitors and metrics ingress policies.
+                  Defaults to Managed when omitted.
+                enum:
+                - Managed
+                - Removed
+                type: string
             type: object
           status:
             description: RayStatus defines the observed state of the Ray module.
