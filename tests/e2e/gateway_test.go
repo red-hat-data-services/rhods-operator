@@ -2,7 +2,10 @@ package e2e_test
 
 import (
 	"context"
+	"crypto/rand"
+	"crypto/sha256"
 	"crypto/tls"
+	"encoding/hex"
 	"fmt"
 	"net"
 	"net/http"
@@ -15,6 +18,7 @@ import (
 
 	operatorv1 "github.com/openshift/api/operator/v1"
 	"github.com/stretchr/testify/require"
+	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
@@ -99,6 +103,7 @@ func gatewayTestSuite(t *testing.T) {
 		{"Validate unauthenticated access redirects to login", gatewayCtx.ValidateUnauthenticatedRedirect},
 		// BYOIDC-specific tests (skipped on IntegratedOAuth)
 		{"Validate OIDC proxy secret creation", gatewayCtx.ValidateOIDCProxySecret},
+		{"Validate OIDC client secret rotation", gatewayCtx.ValidateOIDCClientSecretRotation},
 		{"Validate OIDC authentication proxy deployment", gatewayCtx.ValidateOIDCAuthProxyDeployment},
 		{"Validate OIDC token forwarding to dashboard", gatewayCtx.ValidateOIDCTokenForwarding},
 		{"Validate OIDC unauthenticated access redirects to login", gatewayCtx.ValidateOIDCUnauthenticatedRedirect},
@@ -840,6 +845,114 @@ func (tc *GatewayTestCtx) ValidateOIDCProxySecret(t *testing.T) {
 	)
 
 	t.Log("OIDC proxy credentials secret validation completed")
+}
+
+// secretValueFingerprint returns the SHA-256 fingerprint of a secret value so
+// assertions never log the raw credential (CWE-532).
+func secretValueFingerprint(value []byte) string {
+	digest := sha256.Sum256(value)
+	return hex.EncodeToString(digest[:])
+}
+
+// fetchCredsKeyFingerprint returns the SHA-256 fingerprint of the given key of
+// the kube-auth-proxy credentials secret.
+func (tc *GatewayTestCtx) fetchCredsKeyFingerprint(ctx context.Context, key string) (string, error) {
+	secret := &corev1.Secret{}
+	if err := tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyCredsName, Namespace: gatewayNamespace}, secret); err != nil {
+		return "", err
+	}
+	value, ok := secret.Data[key]
+	if !ok || len(value) == 0 {
+		return "", fmt.Errorf("credentials secret %s has no %s", kubeAuthProxyCredsName, key)
+	}
+	return secretValueFingerprint(value), nil
+}
+
+// ValidateOIDCClientSecretRotation validates that rotating the Secret referenced by
+// spec.oidc.clientSecretRef in place updates kube-auth-proxy-creds and rolls the
+// kube-auth-proxy Deployment without rotating the cookie secret. The original
+// referenced value is restored on cleanup; the spec performs no token exchange.
+func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
+	t.Helper()
+
+	skipUnless(t, Tier2)
+	tc.SkipUnlessBYOIDC(t)
+	t.Log("Validating OIDC client secret rotation")
+
+	ctx := tc.Context()
+	oidcConfig := tc.getOIDCConfig(t)
+
+	key := oidcConfig.ClientSecretRef.Key
+	if key == "" {
+		key = "clientSecret"
+	}
+	secretNamespace := oidcConfig.SecretNamespace
+	if secretNamespace == "" {
+		secretNamespace = gatewayNamespace
+	}
+	refKey := types.NamespacedName{Name: oidcConfig.ClientSecretRef.Name, Namespace: secretNamespace}
+
+	referenced := &corev1.Secret{}
+	require.NoError(t, tc.Client().Get(ctx, refKey, referenced), "referenced OIDC client secret %s should exist", refKey)
+	originalValue, ok := referenced.Data[key]
+	require.True(t, ok && len(originalValue) > 0, "referenced OIDC client secret %s should carry key %s", refKey, key)
+
+	t.Cleanup(func() {
+		restore := &corev1.Secret{}
+		if err := tc.Client().Get(ctx, refKey, restore); err != nil {
+			t.Errorf("fetch referenced OIDC client secret %s for restore: %v", refKey, err)
+			return
+		}
+		restore.Data[key] = originalValue
+		if err := tc.Client().Update(ctx, restore); err != nil {
+			t.Errorf("restore referenced OIDC client secret %s: %v", refKey, err)
+		}
+	})
+
+	beforeCookie, err := tc.fetchCredsKeyFingerprint(ctx, gateway.EnvCookieSecret)
+	require.NoError(t, err, "baseline cookie secret fingerprint")
+
+	deployment := &appsv1.Deployment{}
+	require.NoError(t, tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, deployment))
+	beforeHash := deployment.Spec.Template.Annotations[SecretHashAnnotation]
+
+	rotated := make([]byte, 24)
+	_, err = rand.Read(rotated)
+	require.NoError(t, err, "generate rotated client secret")
+	rotatedValue := []byte(hex.EncodeToString(rotated))
+	require.NotEqual(t, secretValueFingerprint(originalValue), secretValueFingerprint(rotatedValue),
+		"rotated client secret must differ from the current value")
+
+	referenced.Data[key] = rotatedValue
+	require.NoError(t, tc.Client().Update(ctx, referenced), "rotate referenced OIDC client secret %s", refKey)
+	rotatedFingerprint := secretValueFingerprint(rotatedValue)
+
+	tc.g.Eventually(func(g Gomega) {
+		client, err := tc.fetchCredsKeyFingerprint(ctx, gateway.EnvClientSecret)
+		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(client).To(Equal(rotatedFingerprint),
+			"kube-auth-proxy-creds must reflect the rotated clientSecretRef value")
+
+		cookie, err := tc.fetchCredsKeyFingerprint(ctx, gateway.EnvCookieSecret)
+		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(cookie).To(Equal(beforeCookie),
+			"cookie secret must be preserved across client secret rotation")
+
+		rolled := &appsv1.Deployment{}
+		g.Expect(tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, rolled)).To(Succeed())
+		g.Expect(rolled.Spec.Template.Annotations[SecretHashAnnotation]).NotTo(Equal(beforeHash),
+			"rollout hash must change after client secret rotation")
+		for _, condition := range rolled.Status.Conditions {
+			if condition.Type == appsv1.DeploymentAvailable {
+				g.Expect(condition.Status).To(Equal(corev1.ConditionTrue),
+					"kube-auth-proxy must stay Available after the rotation rollout")
+			}
+		}
+	}).WithTimeout(tc.TestTimeouts.authGatewayTimeout).
+		WithPolling(tc.TestTimeouts.defaultEventuallyPollInterval).
+		Should(Succeed())
+
+	t.Log("OIDC client secret rotation validation completed")
 }
 
 // ValidateOIDCAuthProxyDeployment validates the kube-auth-proxy deployment on BYOIDC clusters.
