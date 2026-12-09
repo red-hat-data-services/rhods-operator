@@ -12,6 +12,8 @@ import (
 
 	infrav1 "github.com/opendatahub-io/opendatahub-operator/v2/api/infrastructure/v1"
 	serviceApi "github.com/opendatahub-io/opendatahub-operator/v2/api/services/v1alpha1"
+	"github.com/opendatahub-io/opendatahub-operator/v2/pkg/cluster"
+	odhtypes "github.com/opendatahub-io/opendatahub-operator/v2/pkg/controller/types"
 
 	. "github.com/onsi/gomega"
 )
@@ -297,6 +299,253 @@ func TestExtendAuthConfigHash(t *testing.T) {
 	g.Expect(extendedV1).NotTo(Equal(extendedV2), "rotated provider CA must change the rollout hash")
 	g.Expect(extendAuthConfigHash(base, []byte("ca-bundle-v1"))).To(Equal(extendedV1), "same CA contents must produce the same hash")
 	g.Expect(extendAuthConfigHash("", []byte("ca-bundle-v1"))).NotTo(BeEmpty(), "extension must work when the auth secret is absent")
+}
+
+// TestGetAuthProxySecretValuesOIDCReadsClientSecretRefEveryReconcile: in OIDC mode
+// the client secret always reflects clientSecretRef; only the cookie key is reused.
+func TestGetAuthProxySecretValuesOIDCReadsClientSecretRefEveryReconcile(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data: map[string][]byte{
+				"OAUTH2_PROXY_CLIENT_SECRET": []byte("old-client-secret"),
+				"OAUTH2_PROXY_COOKIE_SECRET": []byte("persistent-cookie-key"),
+			},
+		},
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "identity"},
+			Data:       map[string][]byte{"credentials": []byte("rotated-client-secret")},
+		},
+	).Build()
+
+	oidcConfig := &serviceApi.OIDCConfig{
+		ClientID:        "client",
+		SecretNamespace: "identity",
+		ClientSecretRef: corev1.SecretKeySelector{
+			LocalObjectReference: corev1.LocalObjectReference{Name: "source"},
+			Key:                  "credentials",
+		},
+	}
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeOIDC, oidcConfig)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(id).To(Equal("client"))
+	g.Expect(secret).To(Equal("rotated-client-secret"),
+		"the client secret must come from the referenced Secret, not the stored one")
+	g.Expect(cookie).To(Equal("persistent-cookie-key"),
+		"the cookie secret must be preserved so rotation does not end sessions")
+}
+
+// TestGetAuthProxySecretValuesOIDCRequiresReferencedSecret: a missing referenced Secret
+// must fail the reconcile instead of silently reusing the stored client secret.
+func TestGetAuthProxySecretValuesOIDCRequiresReferencedSecret(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data: map[string][]byte{
+				"OAUTH2_PROXY_CLIENT_SECRET": []byte("old-client-secret"),
+				"OAUTH2_PROXY_COOKIE_SECRET": []byte("persistent-cookie-key"),
+			},
+		},
+	).Build()
+
+	oidcConfig := &serviceApi.OIDCConfig{
+		ClientID:        "client",
+		SecretNamespace: "identity",
+		ClientSecretRef: corev1.SecretKeySelector{
+			LocalObjectReference: corev1.LocalObjectReference{Name: "source"},
+			Key:                  "credentials",
+		},
+	}
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeOIDC, oidcConfig)
+
+	g.Expect(err).To(HaveOccurred(),
+		"a missing referenced Secret must fail the reconcile instead of reusing the stored client secret")
+	g.Expect(err.Error()).To(ContainSubstring("identity/source"))
+	g.Expect([]string{id, secret, cookie}).To(Equal([]string{"", "", ""}))
+}
+
+// TestGetAuthProxySecretValuesOIDCRejectsEmptyClientSecret: an empty referenced value
+// must be rejected instead of writing an empty client secret.
+func TestGetAuthProxySecretValuesOIDCRejectsEmptyClientSecret(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data: map[string][]byte{
+				"OAUTH2_PROXY_CLIENT_SECRET": []byte("old-client-secret"),
+				"OAUTH2_PROXY_COOKIE_SECRET": []byte("persistent-cookie-key"),
+			},
+		},
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "identity"},
+			Data:       map[string][]byte{"credentials": {}},
+		},
+	).Build()
+
+	oidcConfig := &serviceApi.OIDCConfig{
+		ClientID:        "client",
+		SecretNamespace: "identity",
+		ClientSecretRef: corev1.SecretKeySelector{
+			LocalObjectReference: corev1.LocalObjectReference{Name: "source"},
+			Key:                  "credentials",
+		},
+	}
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeOIDC, oidcConfig)
+
+	g.Expect(err).To(HaveOccurred(), "an empty referenced client secret value must be rejected")
+	g.Expect(err.Error()).To(ContainSubstring("credentials"))
+	g.Expect([]string{id, secret, cookie}).To(Equal([]string{"", "", ""}))
+}
+
+// TestGetAuthProxySecretValuesIntegratedOAuthReusesStoredSecrets pins the unchanged
+// IntegratedOAuth behavior: the operator is the credential authority there.
+func TestGetAuthProxySecretValuesIntegratedOAuthReusesStoredSecrets(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data: map[string][]byte{
+				"OAUTH2_PROXY_CLIENT_SECRET": []byte("stored-oauth-secret"),
+				"OAUTH2_PROXY_COOKIE_SECRET": []byte("existing-cookie-key"),
+			},
+		},
+	).Build()
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeIntegratedOAuth, nil)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(id).To(Equal(AuthClientID))
+	g.Expect(secret).To(Equal("stored-oauth-secret"))
+	g.Expect(cookie).To(Equal("existing-cookie-key"))
+}
+
+// TestGetAuthProxySecretValuesOIDCGeneratesCookieWhenAbsent: a cookie key is
+// generated when the credentials secret carries no usable cookie value.
+func TestGetAuthProxySecretValuesOIDCGeneratesCookieWhenAbsent(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]*corev1.Secret{
+		"cookie key absent": {
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data:       map[string][]byte{EnvClientSecret: []byte("old-client-secret")},
+		},
+		"cookie key empty": {
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data:       map[string][]byte{EnvClientSecret: []byte("old-client-secret"), EnvCookieSecret: {}},
+		},
+		"credentials secret absent": nil,
+	}
+	for name, creds := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewWithT(t)
+
+			builder := setupTestClient()
+			if creds != nil {
+				builder = builder.WithObjects(creds)
+			}
+			cli := builder.WithObjects(
+				&corev1.Secret{
+					ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "identity"},
+					Data:       map[string][]byte{"credentials": []byte("rotated-client-secret")},
+				},
+			).Build()
+			oidcConfig := &serviceApi.OIDCConfig{
+				ClientID:        "client",
+				SecretNamespace: "identity",
+				ClientSecretRef: corev1.SecretKeySelector{
+					LocalObjectReference: corev1.LocalObjectReference{Name: "source"},
+					Key:                  "credentials",
+				},
+			}
+
+			id, secret, cookie, err := getAuthProxySecretValues(
+				t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeOIDC, oidcConfig)
+
+			g.Expect(err).NotTo(HaveOccurred())
+			g.Expect(id).To(Equal("client"))
+			g.Expect(secret).To(Equal("rotated-client-secret"))
+			g.Expect(cookie).NotTo(BeEmpty(), "a cookie key must be generated when none is stored")
+		})
+	}
+}
+
+// TestGetAuthProxySecretValuesOIDCRequiresConfiguredKey: the referenced Secret
+// must carry the configured key at all, not only a non-empty value for it.
+func TestGetAuthProxySecretValuesOIDCRequiresConfiguredKey(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data: map[string][]byte{
+				EnvClientSecret: []byte("old-client-secret"),
+				EnvCookieSecret: []byte("persistent-cookie-key"),
+			},
+		},
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "identity"},
+			Data:       map[string][]byte{"otherkey": []byte("value")},
+		},
+	).Build()
+	oidcConfig := &serviceApi.OIDCConfig{
+		ClientID:        "client",
+		SecretNamespace: "identity",
+		ClientSecretRef: corev1.SecretKeySelector{
+			LocalObjectReference: corev1.LocalObjectReference{Name: "source"},
+			Key:                  "credentials",
+		},
+	}
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeOIDC, oidcConfig)
+
+	g.Expect(err).To(HaveOccurred(), "a referenced Secret without the configured key must be rejected")
+	g.Expect(err.Error()).To(ContainSubstring("key 'credentials' is missing or empty"))
+	g.Expect([]string{id, secret, cookie}).To(Equal([]string{"", "", ""}))
+}
+
+// TestGetAuthProxySecretValuesIntegratedOAuthPreservesCookieWhenClientSecretMissing:
+// when the credentials secret lost its client secret but keeps the cookie key,
+// only the client secret is regenerated.
+func TestGetAuthProxySecretValuesIntegratedOAuthPreservesCookieWhenClientSecretMissing(t *testing.T) {
+	t.Parallel()
+	g := NewWithT(t)
+
+	cli := setupTestClient().WithObjects(
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{Name: KubeAuthProxySecretsName, Namespace: GatewayNamespace},
+			Data:       map[string][]byte{EnvCookieSecret: []byte("existing-cookie-key")},
+		},
+	).Build()
+
+	id, secret, cookie, err := getAuthProxySecretValues(
+		t.Context(), &odhtypes.ReconciliationRequest{Client: cli}, cluster.AuthModeIntegratedOAuth, nil)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(id).To(Equal(AuthClientID))
+	g.Expect(secret).NotTo(BeEmpty(), "the client secret must be regenerated")
+	g.Expect(cookie).To(Equal("existing-cookie-key"),
+		"the cookie key must be preserved when only the client secret is regenerated")
 }
 
 // TestCalculateRedirectConfigHash tests the CalculateRedirectConfigHash function.

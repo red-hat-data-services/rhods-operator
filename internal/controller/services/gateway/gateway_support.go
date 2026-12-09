@@ -600,7 +600,7 @@ func getAuthProxySecretValues(
 		if hasClientSecret && hasCookieSecret {
 			switch authMode {
 			case cluster.AuthModeOIDC:
-				return oidcConfig.ClientID, string(clientSecretBytes), string(cookieSecretBytes), nil
+				// Only the cookie key is reused; the client credential is read from clientSecretRef below.
 			case cluster.AuthModeIntegratedOAuth:
 				return AuthClientID, string(clientSecretBytes), string(cookieSecretBytes), nil
 			default:
@@ -636,10 +636,10 @@ func getAuthProxySecretValues(
 			key = "clientSecret"
 		}
 
-		if secretValue, exists := externalSecret.Data[key]; exists {
+		if secretValue, exists := externalSecret.Data[key]; exists && len(secretValue) != 0 {
 			clientSecretValue = string(secretValue)
 		} else {
-			return "", "", "", fmt.Errorf("key '%s' not found in OIDC secret %s/%s", key, secretNamespace, oidcConfig.ClientSecretRef.Name)
+			return "", "", "", fmt.Errorf("key '%s' is missing or empty in OIDC secret %s/%s", key, secretNamespace, oidcConfig.ClientSecretRef.Name)
 		}
 
 	case cluster.AuthModeIntegratedOAuth:
@@ -656,7 +656,11 @@ func getAuthProxySecretValues(
 		return "", "", "", fmt.Errorf("auth mode: %s is not supported", authMode)
 	}
 
-	// Always generate new cookie secret on oauth or oidc mode.
+	// Reuse the cookie key when it exists so a client secret rotation does not end sessions.
+	if secretErr == nil && len(existingSecret.Data["OAUTH2_PROXY_COOKIE_SECRET"]) > 0 {
+		return clientID, clientSecretValue, string(existingSecret.Data["OAUTH2_PROXY_COOKIE_SECRET"]), nil
+	}
+
 	cookieSecretGen, err := cluster.NewSecret("cookie-secret", "random", 32)
 	if err != nil {
 		return "", "", "", fmt.Errorf("failed to generate cookie secret: %w", err)
