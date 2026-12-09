@@ -942,12 +942,27 @@ func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
 		g.Expect(tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, rolled)).To(Succeed())
 		g.Expect(rolled.Spec.Template.Annotations[SecretHashAnnotation]).NotTo(Equal(beforeHash),
 			"rollout hash must change after client secret rotation")
+		g.Expect(rolled.Status.ObservedGeneration).To(BeNumerically(">=", rolled.Generation),
+			"deployment must observe the rotated template generation")
+		desired := int32(2)
+		if rolled.Spec.Replicas != nil {
+			desired = *rolled.Spec.Replicas
+		}
+		g.Expect(rolled.Status.UpdatedReplicas).To(Equal(desired),
+			"all replicas must run the rotated template")
+		g.Expect(rolled.Status.ReadyReplicas).To(Equal(desired),
+			"all rotated replicas must be ready")
+		g.Expect(rolled.Status.Replicas).To(Equal(desired),
+			"no old replicas may remain")
+		available := false
 		for _, condition := range rolled.Status.Conditions {
 			if condition.Type == appsv1.DeploymentAvailable {
+				available = true
 				g.Expect(condition.Status).To(Equal(corev1.ConditionTrue),
-					"kube-auth-proxy must stay Available after the rotation rollout")
+					"kube-auth-proxy must be Available after the rotation rollout")
 			}
 		}
+		g.Expect(available).To(BeTrue(), "deployment must report an Available condition")
 	}).WithTimeout(tc.TestTimeouts.authGatewayTimeout).
 		WithPolling(tc.TestTimeouts.defaultEventuallyPollInterval).
 		Should(Succeed())
