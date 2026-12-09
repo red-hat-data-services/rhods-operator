@@ -103,10 +103,10 @@ func gatewayTestSuite(t *testing.T) {
 		{"Validate unauthenticated access redirects to login", gatewayCtx.ValidateUnauthenticatedRedirect},
 		// BYOIDC-specific tests (skipped on IntegratedOAuth)
 		{"Validate OIDC proxy secret creation", gatewayCtx.ValidateOIDCProxySecret},
-		{"Validate OIDC client secret rotation", gatewayCtx.ValidateOIDCClientSecretRotation},
 		{"Validate OIDC authentication proxy deployment", gatewayCtx.ValidateOIDCAuthProxyDeployment},
 		{"Validate OIDC token forwarding to dashboard", gatewayCtx.ValidateOIDCTokenForwarding},
 		{"Validate OIDC unauthenticated access redirects to login", gatewayCtx.ValidateOIDCUnauthenticatedRedirect},
+		{"Validate OIDC client secret rotation", gatewayCtx.ValidateOIDCClientSecretRotation},
 		// Common tests (run on both)
 		{"Validate kube-auth-proxy TLS args match cluster APIServer", gatewayCtx.ValidateKubeAuthProxyTLSArgsMatchAPIServer},
 		{"Validate HorizontalPodAutoscaler creation", gatewayCtx.ValidateHPA},
@@ -868,6 +868,26 @@ func (tc *GatewayTestCtx) fetchCredsKeyFingerprint(ctx context.Context, key stri
 	return secretValueFingerprint(value), nil
 }
 
+// expectDeploymentRolloutComplete asserts the Deployment has observed its
+// current generation with all desired replicas updated, ready, and no old
+// replicas remaining.
+func expectDeploymentRolloutComplete(g Gomega, deployment *appsv1.Deployment) {
+	g.Expect(deployment.Status.ObservedGeneration).To(BeNumerically(">=", deployment.Generation),
+		"deployment must observe its current generation")
+	desired := int32(1)
+	if deployment.Spec.Replicas != nil {
+		desired = *deployment.Spec.Replicas
+	}
+	g.Expect(desired).To(BeNumerically(">", 0),
+		"deployment must desire at least one replica")
+	g.Expect(deployment.Status.UpdatedReplicas).To(Equal(desired),
+		"all replicas must run the current template")
+	g.Expect(deployment.Status.ReadyReplicas).To(Equal(desired),
+		"all current replicas must be ready")
+	g.Expect(deployment.Status.Replicas).To(Equal(desired),
+		"no old replicas may remain")
+}
+
 // ValidateOIDCClientSecretRotation validates that rotating the Secret referenced by
 // spec.oidc.clientSecretRef in place updates kube-auth-proxy-creds and rolls the
 // kube-auth-proxy Deployment without rotating the cookie secret. The original
@@ -897,16 +917,37 @@ func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
 	originalValue, ok := referenced.Data[key]
 	require.True(t, ok && len(originalValue) > 0, "referenced OIDC client secret %s should carry key %s", refKey, key)
 
+	rotationApplied := false
+	var beforeHash string
 	t.Cleanup(func() {
 		restore := &corev1.Secret{}
 		if err := tc.Client().Get(ctx, refKey, restore); err != nil {
 			t.Errorf("fetch referenced OIDC client secret %s for restore: %v", refKey, err)
 			return
 		}
+		if restore.Data == nil {
+			restore.Data = map[string][]byte{}
+		}
 		restore.Data[key] = originalValue
 		if err := tc.Client().Update(ctx, restore); err != nil {
 			t.Errorf("restore referenced OIDC client secret %s: %v", refKey, err)
+			return
 		}
+		if !rotationApplied {
+			return
+		}
+		tc.g.Eventually(func(g Gomega) {
+			client, err := tc.fetchCredsKeyFingerprint(ctx, gateway.EnvClientSecret)
+			g.Expect(err).NotTo(HaveOccurred())
+			g.Expect(client).To(Equal(secretValueFingerprint(originalValue)),
+				"kube-auth-proxy-creds must converge back to the original client secret")
+			rolled := &appsv1.Deployment{}
+			g.Expect(tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, rolled)).To(Succeed())
+			g.Expect(rolled.Spec.Template.Annotations[SecretHashAnnotation]).To(Equal(beforeHash),
+				"kube-auth-proxy must roll back to the original template")
+			expectDeploymentRolloutComplete(g, rolled)
+		}, tc.TestTimeouts.authGatewayTimeout, tc.TestTimeouts.defaultEventuallyPollInterval).Should(Succeed(),
+			"cluster must converge back to the original client secret after the rotation test")
 	})
 
 	beforeCookie, err := tc.fetchCredsKeyFingerprint(ctx, gateway.EnvCookieSecret)
@@ -914,7 +955,8 @@ func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
 
 	deployment := &appsv1.Deployment{}
 	require.NoError(t, tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, deployment))
-	beforeHash := deployment.Spec.Template.Annotations[SecretHashAnnotation]
+	beforeHash = deployment.Spec.Template.Annotations[SecretHashAnnotation]
+	require.NotEmpty(t, beforeHash, "auth proxy should carry a rollout hash before rotation")
 
 	rotated := make([]byte, 24)
 	_, err = rand.Read(rotated)
@@ -925,6 +967,7 @@ func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
 
 	referenced.Data[key] = rotatedValue
 	require.NoError(t, tc.Client().Update(ctx, referenced), "rotate referenced OIDC client secret %s", refKey)
+	rotationApplied = true
 	rotatedFingerprint := secretValueFingerprint(rotatedValue)
 
 	tc.g.Eventually(func(g Gomega) {
@@ -942,18 +985,9 @@ func (tc *GatewayTestCtx) ValidateOIDCClientSecretRotation(t *testing.T) {
 		g.Expect(tc.Client().Get(ctx, types.NamespacedName{Name: kubeAuthProxyName, Namespace: gatewayNamespace}, rolled)).To(Succeed())
 		g.Expect(rolled.Spec.Template.Annotations[SecretHashAnnotation]).NotTo(Equal(beforeHash),
 			"rollout hash must change after client secret rotation")
-		g.Expect(rolled.Status.ObservedGeneration).To(BeNumerically(">=", rolled.Generation),
-			"deployment must observe the rotated template generation")
-		desired := int32(2)
-		if rolled.Spec.Replicas != nil {
-			desired = *rolled.Spec.Replicas
-		}
-		g.Expect(rolled.Status.UpdatedReplicas).To(Equal(desired),
-			"all replicas must run the rotated template")
-		g.Expect(rolled.Status.ReadyReplicas).To(Equal(desired),
-			"all rotated replicas must be ready")
-		g.Expect(rolled.Status.Replicas).To(Equal(desired),
-			"no old replicas may remain")
+		g.Expect(rolled.Spec.Template.Annotations[SecretHashAnnotation]).To(MatchRegexp("^[0-9a-f]{64}$"),
+			"rollout hash must be the 64-hex digest of the rotated credentials")
+		expectDeploymentRolloutComplete(g, rolled)
 		available := false
 		for _, condition := range rolled.Status.Conditions {
 			if condition.Type == appsv1.DeploymentAvailable {
