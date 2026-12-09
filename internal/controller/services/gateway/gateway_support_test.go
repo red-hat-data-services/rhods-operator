@@ -455,6 +455,7 @@ func TestGetAuthProxySecretValuesOIDCGeneratesCookieWhenAbsent(t *testing.T) {
 	}
 	for name, creds := range cases {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			g := NewWithT(t)
 
 			builder := setupTestClient()
