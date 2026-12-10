@@ -24,7 +24,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_DATA_SCIENCE_PIPELINES_ARGO_WORKFLOWCONTROLLER_IMAGE
   value: "quay.io/rhoai/odh-data-science-pipelines-argo-workflowcontroller-rhel9@sha256:042d21dfdc06848a45217546e8d92a3d39cd9d1723e58d916162bf4221050486"
 - name: RELATED_IMAGE_ODH_DATA_SCIENCE_PIPELINES_OPERATOR_CONTROLLER_IMAGE
-  value: "quay.io/rhoai/odh-data-science-pipelines-operator-controller-rhel9@sha256:ac84f1399f2324446cfec87f5e8bc300c43b60de5818745422c59c8b4f13d399"
+  value: "quay.io/rhoai/odh-data-science-pipelines-operator-controller-rhel9@sha256:92a2fcbd71c2522bb9ea1b1ee717bd795a85a2265088560e1f18af95caff0e2a"
 - name: RELATED_IMAGE_ODH_DB_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-db-operator-rhel9@sha256:7bafbbca3b4774b844abd9e1ad5bcaca3ded629435f63ede0671ebfb13573ca7"
 - name: RELATED_IMAGE_ODH_EVAL_HUB_IMAGE
@@ -64,7 +64,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_KSERVE_STORAGE_INITIALIZER_IMAGE
   value: "quay.io/rhoai/odh-kserve-storage-initializer-rhel9@sha256:6439e5472112449c16c75f655df5b053ea8fe5752421623352f12a9eed5cd0ef"
 - name: RELATED_IMAGE_ODH_KUBERAY_OPERATOR_CONTROLLER_IMAGE
-  value: "quay.io/rhoai/odh-kuberay-operator-controller-rhel9@sha256:9ac8e2885907785768b6b7fd3a2963ca09f7363002f57a96269a5297d17e379f"
+  value: "quay.io/rhoai/odh-kuberay-operator-controller-rhel9@sha256:206beac7598b31446634abaf761f775b5a1c034bc6574829cabca9950cabedac"
 - name: RELATED_IMAGE_ODH_KUBE_AUTH_PROXY_IMAGE
   value: "quay.io/rhoai/odh-kube-auth-proxy-rhel9@sha256:50e4938b1966a07a4c2731740aa60ae90f7ba817bfe9e202ec824185d6894918"
 - name: RELATED_IMAGE_ODH_KUBE_RBAC_PROXY_IMAGE
@@ -74,15 +74,15 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_LLM_D_BATCH_GATEWAY_APISERVER_IMAGE
   value: "quay.io/rhoai/odh-llm-d-batch-gateway-apiserver-rhel9@sha256:1bb53529c0794692a848862e2e38ade22916d5598aec99d3f1638535a2c69645"
 - name: RELATED_IMAGE_ODH_LLM_D_BATCH_GATEWAY_GC_IMAGE
-  value: "quay.io/rhoai/odh-llm-d-batch-gateway-gc-rhel9@sha256:7617fb5fa42559440029417312ac4300d1165d72bd1ecc24f03216ecd4ce438a"
+  value: "quay.io/rhoai/odh-llm-d-batch-gateway-gc-rhel9@sha256:4d8698905848eca1bd48a71c70f3b30a2e9da71879b8d53ec7c6b397cb77b91e"
 - name: RELATED_IMAGE_ODH_LLM_D_BATCH_GATEWAY_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-llm-d-batch-gateway-operator-rhel9@sha256:272f79d95273a44d5db31cba4691f87b0a91eb7f9fe2f94a60797d4f0c3622b8"
 - name: RELATED_IMAGE_ODH_LLM_D_BATCH_GATEWAY_PROCESSOR_IMAGE
   value: "quay.io/rhoai/odh-llm-d-batch-gateway-processor-rhel9@sha256:0164c2f65f23b4398b941296025629aba1c4fe1bb10030fc9cf35303ad08c1f2"
 - name: RELATED_IMAGE_ODH_LLM_D_KV_PVC_EVICTOR_IMAGE
-  value: "quay.io/rhoai/odh-llm-d-kv-pvc-evictor-rhel9@sha256:e8ded5170d10d2e2159ffe04c34a345775824e51d565ca203d381a12bf218e2a"
+  value: "quay.io/rhoai/odh-llm-d-kv-pvc-evictor-rhel9@sha256:32e099c39592c43846c55e05d4d4e65a2ef15c77f4df5b16a8bbe24f4ea940b0"
 - name: RELATED_IMAGE_ODH_LLM_D_ROUTER_DISAGG_SIDECAR_IMAGE
-  value: "quay.io/rhoai/odh-llm-d-router-disagg-sidecar-rhel9@sha256:be51ad7cfcef47fb7a88ee272881c04e02abab147f8d7bc961f6e633768103a6"
+  value: "quay.io/rhoai/odh-llm-d-router-disagg-sidecar-rhel9@sha256:a0816b99c8babc25982bc1329922f67c4e63976009a8b67199c660fce6e4ca6a"
 - name: RELATED_IMAGE_ODH_LLM_D_ROUTER_ENDPOINT_PICKER_IMAGE
   value: "quay.io/rhoai/odh-llm-d-router-endpoint-picker-rhel9@sha256:ab9ccf15e518dff837b2eaf374532619d9f28b1b57e7f6765f681c8abe1d9db5"
 - name: RELATED_IMAGE_ODH_MAAS_API_IMAGE
@@ -106,7 +106,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_MLSERVER_IMAGE
   value: "quay.io/rhoai/odh-mlserver-rhel9@sha256:872d31381e24aed502707e59b5c72a1d0b5f5e325039155750b6165ff719e5d2"
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_API_SERVER_V2_IMAGE
-  value: "quay.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:45612923f0bff32771adc2e5c6864d08920db9e5df24799d196c8ca6f89e5910"
+  value: "quay.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:6cfdcd4904ae0671e486fb8193818b62d2b44b9c29bbbb81aea5d0b327bf4e91"
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_DRIVER_IMAGE
   value: "quay.io/rhoai/odh-ml-pipelines-driver-rhel9@sha256:44e9aabfe33b5979195f6d6ccdc62abfcb53b47a0db02a188f18b4262dcc5223"
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_LAUNCHER_IMAGE
@@ -202,7 +202,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_PRAXIS_AI_GRID_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-praxis-ai-grid-operator-rhel9@sha256:9d7c68c3258731151ee2dae511ba6e6b86aaf2ad0547448dc44240bbccd8bdc5"
 - name: RELATED_IMAGE_ODH_PRAXIS_EXTPROC_IMAGE
-  value: "quay.io/rhoai/odh-praxis-extproc-rhel9@sha256:5843c5fe9dcf94c94afa35d7da677b078753c5917ee60d5ef5473ca047274de3"
+  value: "quay.io/rhoai/odh-praxis-extproc-rhel9@sha256:e33cfcb68029bf0765c25637261017410083bdbeb293404280d987f934e1e02b"
 - name: RELATED_IMAGE_ODH_RAY_MODULE_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-ray-module-operator-rhel9@sha256:f4b876b3db80b350a45d7254e3628396701dd465a098dc7e8f2ed3095d863a24"
 - name: RELATED_IMAGE_ODH_RHAII_CLUSTER_VALIDATOR_IMAGE
