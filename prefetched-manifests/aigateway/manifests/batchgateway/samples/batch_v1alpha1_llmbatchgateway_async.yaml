@@ -18,6 +18,12 @@ spec:
   #       maxConnections: 8
   extraEndpoints:
   - /v1/classify
+  # Signed GCS audio requires a Batch Gateway chart and processor with signed URL
+  # support and an llm-d-async image with gcs_file_multipart. Uncomment the audio
+  # endpoints in all three lists, the whisper-large provider, gcsSignedURLHosts,
+  # and the gcs_file_multipart transform below.
+  # - /v1/audio/transcriptions
+  # - /v1/audio/translations
   fileStorage:
     s3:
       bucket: llm-d-batch-gateway
@@ -47,6 +53,8 @@ spec:
         # Component-level override of spec.extraEndpoints.
         extraEndpoints:
         - /v1/classify
+        # - /v1/audio/transcriptions
+        # - /v1/audio/translations
   processor:
     replicas: 1
     config:
@@ -59,12 +67,17 @@ spec:
       # Component-level override of spec.extraEndpoints.
       extraEndpoints:
       - /v1/classify
+      # - /v1/audio/transcriptions
+      # - /v1/audio/translations
     modelGateways:
       llama-3:
         inferencePoolName: llama-pool
       whisper-large:
         inferencePoolName: whisper-pool
+        # provider: whisper-file
     asyncConfig:
+      # gcsSignedURLHosts:
+      # - storage.googleapis.com
       concurrency: 8
       drainTimeout: 2m
       resultPollTimeout: 30s
@@ -113,6 +126,17 @@ spec:
       #   insecureSkipVerify: false  # not recommended in production
       # transformConfig:
       #   requestTransforms:
+      #   # For signed URLs in body.file. Match the model's provider and host list above.
+      #   # The signed URL must remain valid beyond the batch deadline.
+      #   - name: gcs-whisper-file
+      #     type: gcs_file_multipart
+      #     parameters:
+      #       providers: '["whisper-file"]'
+      #       allowedHosts: '["storage.googleapis.com"]'
+      #       maxFileBytes: '104857600'  # Example download limit of 100 MiB.
+      #   # For model servers that accept a URL as a multipart field.
+      #   # Reserve each gcs_file_multipart provider for that transform. When
+      #   # gcs_uri_multipart transforms share a provider, the first handles it.
       #   - name: gcs-whisper
       #     type: gcs_uri_multipart
       #     parameters:
