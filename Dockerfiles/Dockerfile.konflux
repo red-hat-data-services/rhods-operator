@@ -42,9 +42,6 @@ COPY cmd/main.go cmd/main.go
 COPY cmd/cloudmanager/ cmd/cloudmanager/
 COPY pkg/ pkg/
 
-# Copy ods-configs
-COPY config/osd-configs/ /opt/manifests/osd-configs/
-
 # Copy HWProfiles
 COPY config/hardwareprofiles/ /opt/manifests/hardwareprofiles
 
