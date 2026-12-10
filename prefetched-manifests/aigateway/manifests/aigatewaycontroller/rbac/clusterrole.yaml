@@ -25,12 +25,19 @@ rules:
   verbs: ["get", "list", "watch", "update", "patch"]
 # Secondary watch: resolve status.{phase,gatewayRef} for a MaasTenantConfig's
 # owning AITenant (neither field lives on MaasTenantConfig itself), and react
-# to AITenant changes that might affect readiness. This controller never
-# writes AITenant (status or otherwise) — maas-controller's own AITenant
-# reconciler owns it — hence get/list/watch only, no update/patch/finalizers.
+# to AITenant changes that might affect readiness.
 - apiGroups: ["maas.opendatahub.io"]
   resources: ["aitenants"]
   verbs: ["get", "list", "watch"]
+# Narrow exception to "ai-gateway-controller never writes AITenant": the
+# consumer-portal reconciler owns the auth proxy Deployment and reports its
+# health as the ConsumerPortalProxyReady condition on the AITenant status subresource.
+# It must not write any other AITenant field, and maas-controller must not
+# write this condition type; per-condition ownership keeps the two writers
+# from clobbering each other.
+- apiGroups: ["maas.opendatahub.io"]
+  resources: ["aitenants/status"]
+  verbs: ["patch"]
 # Read and watch subscriptions and model refs so a guardrail list change
 # updates the tenant. This controller does not write them.
 - apiGroups: ["maas.opendatahub.io"]
@@ -53,9 +60,12 @@ rules:
 - apiGroups: ["apps"]
   resources: ["replicasets"]
   verbs: ["get", "list"]
+# watch is additionally required by the consumer-portal reconciler's proxy
+# pod watch, which drives the ConsumerPortalProxyReady condition (crash loops,
+# recovery). get/list remain scoped to the same controllers as before.
 - apiGroups: [""]
   resources: ["pods"]
-  verbs: ["get", "list"]
+  verbs: ["get", "list", "watch"]
 - apiGroups: [""]
   resources: ["pods/log"]
   verbs: ["get"]
@@ -205,6 +215,24 @@ rules:
 # destinationrules already covered above (full CRUD, needed for the
 # vendored overlay's own DestinationRule), so no separate mirror rule is
 # needed here.
+# OpenShift sign-in for the consumer portal (default AITenant without
+# spec.oidc): the controller registers the auth proxy as an OpenShift OAuth
+# client, with the Gateway callback as its redirect URI, and reads the cluster
+# authentication type to know whether the OpenShift OAuth server exists.
+# OAuthClients are cluster-scoped identity trust objects, so the grant is kept
+# to the portal's own client: RBAC cannot scope create by name, but every other
+# verb is limited to the default tenant's client, and nothing lists or watches
+# OAuthClients.
+- apiGroups: ["oauth.openshift.io"]
+  resources: ["oauthclients"]
+  verbs: ["create"]
+- apiGroups: ["oauth.openshift.io"]
+  resources: ["oauthclients"]
+  resourceNames: ["maas-consumer-portal-models-as-a-service"]
+  verbs: ["get", "update", "patch", "delete"]
+- apiGroups: ["config.openshift.io"]
+  resources: ["authentications"]
+  verbs: ["get", "list", "watch"]
 # Metrics endpoint authentication and authorization (FilterProvider).
 # Required when --metrics-secure=true so the controller can validate
 # bearer tokens and check RBAC for /metrics access.

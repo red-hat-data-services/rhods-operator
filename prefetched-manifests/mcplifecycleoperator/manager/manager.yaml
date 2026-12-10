@@ -34,6 +34,9 @@ spec:
         - --leader-elect
         - --health-probe-bind-address=:8081
         ports:
+        - containerPort: 8081
+          name: health
+          protocol: TCP
         - containerPort: 8443
           name: metrics
           protocol: TCP

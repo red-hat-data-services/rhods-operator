@@ -622,6 +622,23 @@ rules:
   - update
   - watch
 - apiGroups:
+  - oauth.openshift.io
+  resources:
+  - oauthclients
+  verbs:
+  - create
+- apiGroups:
+  - oauth.openshift.io
+  resourceNames:
+  - maas-consumer-portal-models-as-a-service
+  resources:
+  - oauthclients
+  verbs:
+  - delete
+  - get
+  - patch
+  - update
+- apiGroups:
   - opentelemetry.io
   resources:
   - opentelemetrycollectors
