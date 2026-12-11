@@ -124,10 +124,14 @@ metadata:
     {{- include "xks-gateway.labels" . | nindent 4 }}
   annotations:
     helm.sh/hook: post-install,post-upgrade
-    helm.sh/hook-weight: "-9"
+    # After the CR hook (weight 1): the validating webhook's serving certificate
+    # is bootstrapped only once the KubernetesEngine CR exists.
+    helm.sh/hook-weight: "4"
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
 spec:
-  backoffLimit: 3
+  # One bounded attempt; the deadline (script budget + margin) stays below Helm's default 5m --timeout.
+  activeDeadlineSeconds: 270
+  backoffLimit: 0
   template:
     metadata:
       labels:
@@ -160,11 +164,51 @@ spec:
             - -c
             - |
               set -euo pipefail
-              kubectl wait --for=condition=Established crd/gatewayconfigs.services.platform.opendatahub.io --timeout=300s
+
+              # Budget for CRD establishment and apply retries, under the Helm --timeout.
+              TIMEOUT=240
+              deadline=$((SECONDS + TIMEOUT))
+
+              echo "Waiting for the GatewayConfig CRD to be established..."
+              kubectl wait --for=condition=Established crd/gatewayconfigs.services.platform.opendatahub.io \
+                --timeout="$((deadline - SECONDS))s"
+
               echo "Applying GatewayConfig..."
-              kubectl apply -f - <<'GATEWAY_CONFIG'
+
+              # Retry apply failures within the deadline; fail fast on denials and invalid input.
+              attempt=0
+              apply_output="No apply attempt before the deadline"
+              while true; do
+                if (( SECONDS >= deadline )); then
+                  echo "ERROR: timed out applying GatewayConfig; last error: ${apply_output}" >&2
+                  exit 1
+                fi
+
+                attempt=$((attempt + 1))
+                if apply_output="$(kubectl apply -f - 2>&1 <<'GATEWAY_CONFIG'
 {{ include "xks-gateway.gatewayConfigManifest" . | trim | indent 14 }}
               GATEWAY_CONFIG
+              )"; then
+                  echo "${apply_output}"
+                  break
+                else
+                  apply_output="${apply_output:-kubectl apply failed with exit code $?}"
+                fi
+
+                case "${apply_output}" in
+                  *'Error from server (Forbidden)'*|*'Error from server (Invalid)'*|\
+                  *' is forbidden:'*|*' is invalid:'*|*'The request is invalid'*|\
+                  *'ValidationError('*|*'denied the request'*)
+                    echo "GatewayConfig apply failed permanently: ${apply_output}" >&2
+                    exit 1
+                    ;;
+                esac
+
+                echo "GatewayConfig apply failed (attempt ${attempt}): ${apply_output}" >&2
+                if (( SECONDS < deadline )); then
+                  sleep 5
+                fi
+              done
 {{- end }}
 {{- if $gatewayEnabled }}
 ---

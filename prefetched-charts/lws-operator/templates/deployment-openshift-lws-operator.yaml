@@ -20,11 +20,15 @@ spec:
           command:
             - lws-operator
           env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
             - name: OPERATOR_NAME
               value: openshift-lws-operator
             - name: RELATED_IMAGE_OPERAND_IMAGE
-              value: registry.redhat.io/leader-worker-set/lws-rhel9@sha256:affb303b1173c273231bb50fef07310b0e220d2f08bfc0aa5912d0825e3e0d4f
-          image: registry.redhat.io/leader-worker-set/lws-rhel9-operator@sha256:c202bfa15626262ff22682b64ac57539d28dd35f5960c490f5afea75cef34309
+              value: registry.redhat.io/leader-worker-set/lws-rhel9@sha256:4a90a1941bd69574fcac033d2e4befc657491a702f6e621927f70720cbe73111
+          image: registry.redhat.io/leader-worker-set/lws-rhel9-operator@sha256:47449a87393bf86bcea62263956720bc7722297745cf19d41883c8e92ab46a8a
           imagePullPolicy: Always
           name: openshift-lws-operator
           ports:

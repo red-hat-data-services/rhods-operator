@@ -93,6 +93,31 @@ the operator prefixes a subdomain when creating a Gateway listener on XKS.
 The same lifecycle hooks are used when this chart is installed standalone or as a dependency of
 `rhai-on-xks-chart`.
 
+## Admission webhook
+
+`rhods-operator` registers a validating webhook (`gatewayconfig-validator.opendatahub.io`,
+`failurePolicy: Fail`) for GatewayConfig writes. When this chart is a dependency of
+`rhai-on-xks-chart`, the parent deploys the webhook's `ValidatingWebhookConfiguration` only while
+this subchart is enabled.
+
+The apply hook tolerates the webhook's asynchronous startup:
+
+- It runs after the parent chart's CR hook (`rhai-post-install-crs`, hook weight 1; this job uses
+  weight 4). The operator's webhook serving certificate is bootstrapped by the cloud-manager only
+  after the KubernetesEngine CR exists, so applying a GatewayConfig before that hook cannot
+  succeed. Disabling the parent's CR hook (`hooks.postInstallCrs.enabled=false`) requires an
+  existing KubernetesEngine CR — or a running webhook — before the gateway is enabled.
+- The `kubectl apply` is retried within the deadline — the webhook backend may
+  still be starting, or the API server briefly unavailable — while admission
+  denials, Forbidden, and validation errors fail immediately. The API server's own
+  admission call is the end-to-end readiness check — no separate webhook or CA
+  polling is needed, so the same hook also works standalone without a validating
+  webhook.
+- CRD establishment and retries share one fixed budget (240s), enforced Job-wide
+  (`activeDeadlineSeconds: 270`, `backoffLimit: 0`). The budget fits Helm's default 5m
+  `--timeout` with room for the earlier CR hook; slow clusters that need more should raise the
+  Helm `--timeout` and this budget together.
+
 ## OIDC client secret
 
 **Recommended (production):** create a Kubernetes Secret in `rh-ai-gateway` and set `gateway.oidc.clientSecretRef.name` (and `key` if not `client-secret`).
