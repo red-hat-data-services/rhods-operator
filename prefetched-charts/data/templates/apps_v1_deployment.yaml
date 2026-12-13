@@ -86,6 +86,8 @@ spec:
         image: "{{ include "chart.imageRef" . }}"
         imagePullPolicy: Always
         name: copy-manifests
+        resources:
+          {{- toYaml .Values.resources | nindent 10 }}
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
