@@ -3,52 +3,439 @@ map:
     src: charts/operator
     dest: workbenches
     type: chart
+    git.url: https://github.com/red-hat-data-services/workbenches-operator
+    git.commit: ba7d66dc8f8736c8ce5de558c95a6eb88af4d62f
   odh-kserve-module-operator:
     src: kserve-module/config
     dest: kserve-module-operator
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
   odh-data-science-pipelines-operator-controller:
     src: config
     dest: datasciencepipelines
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines-operator
+    git.commit: fe53dd7978f89cf979be40fb1a28766d2fe5e2f5
   odh-ray-module-operator:
     src: config
     dest: ray
+    git.url: https://github.com/red-hat-data-services/ray-module-operator
+    git.commit: f3b9a50d1d428e874c01fe9a85a3c47199af08ee
   odh-trustyai-module-operator:
     src: trustyai-operator-module/config
     dest: trustyai
+    git.url: https://github.com/red-hat-data-services/trustyai-service-operator
+    git.commit: 616ad0223c9d54e43d0ad20f49b71717cb8ba4cf
   odh-model-registry-operator:
     src: config
     dest: aihub
+    git.url: https://github.com/red-hat-data-services/model-registry-operator
+    git.commit: 4a8ba53dc8359e3cf4b433165db1a2c7718db4aa
   odh-dashboard-operator:
     src: dashboard-operator/charts/dashboard
     dest: dashboard-operator
     type: chart
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
   odh-trainer-operator:
     src: rhoai/operator/config
     dest: trainer
+    git.url: https://github.com/red-hat-data-services/trainer
+    git.commit: 4dbbcca87c18295c10584ed768dc1f89967700bb
   odh-mlflow-operator:
     src: config
     dest: mlflowoperator
+    git.url: https://github.com/red-hat-data-services/mlflow-operator
+    git.commit: 3151b453b8258070352dd11b1fcf2207ce4ebe99
   odh-spark-operator-module:
     src: spark-operator-module/config
     dest: sparkoperator
+    git.url: https://github.com/red-hat-data-services/spark-operator
+    git.commit: 1fb24b8c02f8672fd167c0966ff496b8a41ef882
   odh-ai-gateway-operator:
     src: config
     dest: aigateway
+    git.url: https://github.com/red-hat-data-services/ai-gateway-operator
+    git.commit: e897aabbd171127e07d1e7b7b772a9f4ac3b9e95
   odh-mcp-lifecycle-module-operator:
     src: config
     dest: mcplifecycleoperator
+    git.url: https://github.com/red-hat-data-services/mcp-lifecycle-module-operator
+    git.commit: b5ee1debed08218a3d5be3f830fb18cd0d29c5a8
   odh-feast-module-operator:
     src: config/chart
     dest: data
     type: chart
+    git.url: https://github.com/red-hat-data-services/feast-module-operator
+    git.commit: f86645e95a2884bf7a94472c160ef51f25a0b758
   odh-ogx-module-operator:
     src: ogx-module/config
     dest: ogx
+    git.url: https://github.com/red-hat-data-services/ogx-k8s-operator
+    git.commit: f0cdbaf04283ac1f6c985ba7d766c96102ce67c4
   odh-observability:
     src: charts/odh-observability
     dest: odh-observability
     type: chart
+    git.url: https://github.com/red-hat-data-services/odh-observability
+    git.commit: b621f913578c5e5f003ab628b459d888018a3e8d
   odh-db-operator:
     src: config/chart
     dest: databaseservice
     type: chart
+    git.url: https://github.com/red-hat-data-services/rhai-db-operator
+    git.commit: aaf9bc44273c868c5311a4471bd8145886d45e84
+additional_meta:
+  odh-automl:
+    git.url: https://github.com/red-hat-data-services/pipelines-components
+    git.commit: 253cf408fda16e258123040c7a7a6b51d6e72d40
+  odh-autorag:
+    git.url: https://github.com/red-hat-data-services/pipelines-components
+    git.commit: 253cf408fda16e258123040c7a7a6b51d6e72d40
+  odh-autorag-inference:
+    git.url: https://github.com/red-hat-data-services/pipelines-components
+    git.commit: 253cf408fda16e258123040c7a7a6b51d6e72d40
+  odh-core-bff:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-dashboard:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-data-connect-hub-controller:
+    git.url: https://github.com/red-hat-data-services/data-connect-hub
+    git.commit: 5fd0b3a74fcbcdd5a61b0abe64e0377025230332
+  odh-data-connect-hub-flight:
+    git.url: https://github.com/red-hat-data-services/data-connect-hub
+    git.commit: 5fd0b3a74fcbcdd5a61b0abe64e0377025230332
+  odh-data-connect-hub-rest:
+    git.url: https://github.com/red-hat-data-services/data-connect-hub
+    git.commit: 5fd0b3a74fcbcdd5a61b0abe64e0377025230332
+  odh-eval-hub:
+    git.url: https://github.com/red-hat-data-services/eval-hub
+    git.commit: 2b7e89fb9d0dc333f2c338d520320fafc2966e70
+  odh-eval-hub-inspectai:
+    git.url: https://github.com/red-hat-data-services/eval-hub-contrib
+    git.commit: 2fb3b2bd7c72bfce084b4b418b98fdd572f98b84
+  odh-eval-hub-lighteval:
+    git.url: https://github.com/red-hat-data-services/eval-hub-contrib
+    git.commit: 2fb3b2bd7c72bfce084b4b418b98fdd572f98b84
+  odh-feast-mcp:
+    git.url: https://github.com/red-hat-data-services/feast
+    git.commit: 54267e6b325546a4d30637f062da8223107b2dc0
+  odh-feast-operator:
+    git.url: https://github.com/red-hat-data-services/feast
+    git.commit: 54267e6b325546a4d30637f062da8223107b2dc0
+  odh-feature-server:
+    git.url: https://github.com/red-hat-data-services/feast
+    git.commit: 54267e6b325546a4d30637f062da8223107b2dc0
+  odh-kf-notebook-controller:
+    git.url: https://github.com/red-hat-data-services/kubeflow
+    git.commit: 2cf6fce4a978bbf81ce95a0e0a651afd0e88f617
+  odh-kserve-agent:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-autogluon-server:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-controller:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-llmisvc-controller:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-localmodelnode-agent:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-localmodel-controller:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-router:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-kserve-storage-initializer:
+    git.url: https://github.com/red-hat-data-services/kserve
+    git.commit: fcbc3c036adff7a670a9af105c416cfdeb32515f
+  odh-llm-d-async:
+    git.url: https://github.com/red-hat-data-services/llm-d-async
+    git.commit: ad5a06d877b8c4af528b0984b3883b130f5beaba
+  odh-llm-d-batch-gateway-apiserver:
+    git.url: https://github.com/red-hat-data-services/batch-gateway
+    git.commit: 51e684c315cdfe7b47314f95e443cd545c4ad41b
+  odh-llm-d-batch-gateway-gc:
+    git.url: https://github.com/red-hat-data-services/batch-gateway
+    git.commit: 51e684c315cdfe7b47314f95e443cd545c4ad41b
+  odh-llm-d-batch-gateway-operator:
+    git.url: https://github.com/red-hat-data-services/llm-d-batch-gateway-operator
+    git.commit: cb33d3579ad00a5c31b4fcbd9afdb57d8189161b
+  odh-llm-d-batch-gateway-processor:
+    git.url: https://github.com/red-hat-data-services/batch-gateway
+    git.commit: 51e684c315cdfe7b47314f95e443cd545c4ad41b
+  odh-llm-d-kv-pvc-evictor:
+    git.url: https://github.com/red-hat-data-services/kv-cache-evictor
+    git.commit: a6b9f36fce9a65c0230c70c67036f8e0469d326a
+  odh-llm-d-router-disagg-sidecar:
+    git.url: https://github.com/red-hat-data-services/llm-d-router
+    git.commit: 34cb6f0db89ee159a7011bf81ec37cb0e06cda51
+  odh-llm-d-router-endpoint-picker:
+    git.url: https://github.com/red-hat-data-services/llm-d-router
+    git.commit: 34cb6f0db89ee159a7011bf81ec37cb0e06cda51
+  odh-mcp-lifecycle-operator:
+    git.url: https://github.com/red-hat-data-services/mcp-lifecycle-operator
+    git.commit: 659a76683b8ddb3ee1d07d6150639e1d78446617
+  odh-mlflow:
+    git.url: https://github.com/red-hat-data-services/mlflow
+    git.commit: 13f2bafe714aa5c2951b0a83c78052eb1e2e3179
+  odh-mlserver-cuda:
+    git.url: https://github.com/red-hat-data-services/MLServer
+    git.commit: cfccd6a35b75fe2e7e7a2f4f34726629669dafba
+  odh-mlserver:
+    git.url: https://github.com/red-hat-data-services/MLServer
+    git.commit: cfccd6a35b75fe2e7e7a2f4f34726629669dafba
+  odh-modelexpress:
+    git.url: https://github.com/red-hat-data-services/modelexpress
+    git.commit: e6eb6a405076397807968e5256fabf99702e69b6
+  odh-modelexpress-operator:
+    git.url: https://github.com/red-hat-data-services/modelexpress
+    git.commit: e6eb6a405076397807968e5256fabf99702e69b6
+  odh-model-registry:
+    git.url: https://github.com/red-hat-data-services/model-registry
+    git.commit: 1770ab5de819de6e915d43cd449e1260357f3601
+  odh-model-registry-job-async-upload:
+    git.url: https://github.com/red-hat-data-services/model-registry
+    git.commit: 1770ab5de819de6e915d43cd449e1260357f3601
+  odh-mod-arch-agent-ops:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-ai-safety:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-automl:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-autorag:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-data-connect-hub:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-data-registry:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: 35c47e4793088f83a280b8822e0aa2788c8d0181
+  odh-mod-arch-eval-hub:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-gen-ai:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-maas:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-mlflow:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-model-registry:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-mod-arch-notebooks:
+    git.url: https://github.com/red-hat-data-services/odh-dashboard
+    git.commit: ec57b4480a9353d73575588ce7b247a4f6a24998
+  odh-notebook-controller:
+    git.url: https://github.com/red-hat-data-services/kubeflow
+    git.commit: 2cf6fce4a978bbf81ce95a0e0a651afd0e88f617
+  odh-openshell-cli:
+    git.url: https://github.com/red-hat-data-services/openshell
+    git.commit: bbd896f868a32d87c349a21eea1ccb2f1917daeb
+  odh-openshell-dashboard:
+    git.url: https://github.com/red-hat-data-services/openshell-dashboard
+    git.commit: 2c251971e5192dc59a9b04f55bdb0b5cfc9e3ee4
+  odh-openshell-gateway:
+    git.url: https://github.com/red-hat-data-services/openshell
+    git.commit: bbd896f868a32d87c349a21eea1ccb2f1917daeb
+  odh-openshell-sandbox:
+    git.url: https://github.com/red-hat-data-services/openshell
+    git.commit: bbd896f868a32d87c349a21eea1ccb2f1917daeb
+  odh-openshell-supervisor:
+    git.url: https://github.com/red-hat-data-services/openshell
+    git.commit: bbd896f868a32d87c349a21eea1ccb2f1917daeb
+  odh-pipelines-components:
+    git.url: https://github.com/red-hat-data-services/pipelines-components
+    git.commit: 253cf408fda16e258123040c7a7a6b51d6e72d40
+  odh-pipeline-runtime-datascience-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-pipeline-runtime-minimal-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-pipeline-runtime-pytorch-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-pipeline-runtime-tensorflow-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-praxis-extproc:
+    git.url: https://github.com/red-hat-data-services/praxis-extproc
+    git.commit: 68a16b9a504a2464a4554ed2e435f055c73b152d
+  odh-rhoai-mcp:
+    git.url: https://github.com/red-hat-data-services/rhoai-mcp
+    git.commit: c649bcc105b160e3f80390a4829d1cb79363ce48
+  odh-ta-lmes-driver:
+    git.url: https://github.com/red-hat-data-services/trustyai-service-operator
+    git.commit: 616ad0223c9d54e43d0ad20f49b71717cb8ba4cf
+  odh-trainer:
+    git.url: https://github.com/red-hat-data-services/trainer
+    git.commit: 4dbbcca87c18295c10584ed768dc1f89967700bb
+  odh-trustyai-garak-lls-provider-dsp:
+    git.url: https://github.com/red-hat-data-services/llama-stack-provider-trustyai-garak
+    git.commit: 6ff568cb56cc2d9da86e1e7c21dd8b55c3f06c88
+  odh-trustyai-nemo-guardrails-server:
+    git.url: https://github.com/red-hat-data-services/NeMo-Guardrails
+    git.commit: 16de0b56f82ce7dab5105beb26297cd230ddd7e7
+  odh-trustyai-service-operator:
+    git.url: https://github.com/red-hat-data-services/trustyai-service-operator
+    git.commit: 616ad0223c9d54e43d0ad20f49b71717cb8ba4cf
+  odh-workbenches-controller:
+    git.url: https://github.com/red-hat-data-services/workbenches
+    git.commit: 7a08feea5d2bd719c03b923e1efecff8491d4d32
+  odh-workbench-codeserver-datascience-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-codeserver-minimal-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-datascience-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-minimal-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-minimal-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-minimal-rocm-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-pytorch-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-pytorch-llmcompressor-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-tensorflow-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-workbench-jupyter-universal-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/notebooks
+    git.commit: 61fb5194805de284ba7e77922bee7d96964cad3c
+  odh-ai-gateway-controller:
+    git.url: https://github.com/red-hat-data-services/ai-gateway-controller
+    git.commit: 39aa02633c777437871e7fe3d70f79166297c657
+  odh-ai-gateway-payload-processing:
+    git.url: https://github.com/red-hat-data-services/ai-gateway-payload-processing
+    git.commit: 2b85915a11cd356992189f236578ea7056b011fc
+  odh-cli:
+    git.url: https://github.com/red-hat-data-services/odh-cli
+    git.commit: 137df1bc6c6a0e457f50159ab808f7e2972f50a9
+  odh-data-science-pipelines-argo-argoexec:
+    git.url: https://github.com/red-hat-data-services/argo-workflows
+    git.commit: 3b26a25c4dcae4732764761a074df588425fe172
+  odh-data-science-pipelines-argo-workflowcontroller:
+    git.url: https://github.com/red-hat-data-services/argo-workflows
+    git.commit: 3b26a25c4dcae4732764761a074df588425fe172
+  odh-guardrails-detector-huggingface-runtime:
+    git.url: https://github.com/red-hat-data-services/guardrails-detectors
+    git.commit: 86cb0ac1df348313572c8c4d85a3bcfb18e8fefb
+  odh-kuberay-operator-controller:
+    git.url: https://github.com/red-hat-data-services/kuberay
+    git.commit: 121cdf147c0cf6841c5211ab2f64398a4717d1f0
+  odh-kube-auth-proxy:
+    git.url: https://github.com/red-hat-data-services/kube-auth-proxy
+    git.commit: cf87bdb8133b69078dc446ebcb2984db9a3653c3
+  odh-kube-rbac-proxy:
+    git.url: https://github.com/red-hat-data-services/kube-rbac-proxy
+    git.commit: 39b6c4de31eccdca00b8be7ca9c889b7ac997e30
+  odh-maas-api:
+    git.url: https://github.com/red-hat-data-services/models-as-a-service
+    git.commit: bf077f0b80a8b2b85f6aa57a9d13936f6ca59335
+  odh-maas-controller:
+    git.url: https://github.com/red-hat-data-services/models-as-a-service
+    git.commit: bf077f0b80a8b2b85f6aa57a9d13936f6ca59335
+  odh-maas-discovery:
+    git.url: https://github.com/red-hat-data-services/models-as-a-service
+    git.commit: bf077f0b80a8b2b85f6aa57a9d13936f6ca59335
+  odh-mlmd-grpc-server:
+    git.url: https://github.com/red-hat-data-services/ml-metadata
+    git.commit: 18605311dba2d536e827d7413f6a4ee6be46353b
+  odh-ml-pipelines-api-server-v2:
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines
+    git.commit: f87c7a828f661b49edba74eb8b6f1c1c475127fe
+  odh-ml-pipelines-driver:
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines
+    git.commit: f87c7a828f661b49edba74eb8b6f1c1c475127fe
+  odh-ml-pipelines-launcher:
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines
+    git.commit: f87c7a828f661b49edba74eb8b6f1c1c475127fe
+  odh-ml-pipelines-persistenceagent-v2:
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines
+    git.commit: f87c7a828f661b49edba74eb8b6f1c1c475127fe
+  odh-ml-pipelines-scheduledworkflow-v2:
+    git.url: https://github.com/red-hat-data-services/data-science-pipelines
+    git.commit: f87c7a828f661b49edba74eb8b6f1c1c475127fe
+  odh-model-controller:
+    git.url: https://github.com/red-hat-data-services/odh-model-controller
+    git.commit: d46f6173d175131a026d455a456f14d8a2b6b617
+  odh-model-metadata-collection:
+    git.url: https://github.com/red-hat-data-services/model-metadata-collection
+    git.commit: 8ec04cc5aec9aa7d7ffdeed6143b69aab3075c73
+  odh-model-performance-data:
+    git.url: https://github.com/red-hat-data-services/models-perf-benchmark-data
+    git.commit: ea21f0ed952b58a632d6b087969a9c76be77de77
+  odh-model-serving-api:
+    git.url: https://github.com/red-hat-data-services/odh-model-controller
+    git.commit: d46f6173d175131a026d455a456f14d8a2b6b617
+  odh-must-gather:
+    git.url: https://github.com/red-hat-data-services/must-gather
+    git.commit: 2b7b054de78005350e0d231f92b6905bdd5f683b
+  odh-ogx-core:
+    git.url: https://github.com/red-hat-data-services/ogx-distribution
+    git.commit: 4e8beaee93b94a037f7a20e0a4ac7eee3f1913bc
+  odh-ogx-k8s-operator:
+    git.url: https://github.com/red-hat-data-services/ogx-k8s-operator
+    git.commit: f0cdbaf04283ac1f6c985ba7d766c96102ce67c4
+  odh-openvino-model-server:
+    git.url: https://github.com/red-hat-data-services/openvino_model_server
+    git.commit: 09a7bc2815e620ab04f7d8eb16219e1ecf7c3d80
+  odh-praxis-ai-grid-enrollment:
+    git.url: https://github.com/red-hat-data-services/praxis-ai-grid-operator
+    git.commit: 266368b399687f893de43547813e769986c702da
+  odh-praxis-ai-grid-gateway:
+    git.url: https://github.com/red-hat-data-services/praxis-ai-grid-operator
+    git.commit: 266368b399687f893de43547813e769986c702da
+  odh-praxis-ai-grid-operator:
+    git.url: https://github.com/red-hat-data-services/praxis-ai-grid-operator
+    git.commit: 266368b399687f893de43547813e769986c702da
+  odh-rhaii-cluster-validator:
+    git.url: https://github.com/red-hat-data-services/rhaii-cluster-validation
+    git.commit: b92e1deeed3b05f834f41b683513eb808d1b803e
+  odh-rhaii-validator-tools:
+    git.url: https://github.com/red-hat-data-services/rhaii-cluster-validation
+    git.commit: b92e1deeed3b05f834f41b683513eb808d1b803e
+  odh-spark-operator:
+    git.url: https://github.com/red-hat-data-services/spark-operator
+    git.commit: 0b96043d5c2e8c1ce1d90fc0a66faa14ff182e8c
+  odh-ta-lmes-job:
+    git.url: https://github.com/red-hat-data-services/lm-evaluation-harness
+    git.commit: 58a78d6cfe0645cd64ecc8a2431ba50c1b0d08e6
+  odh-th-torch-cpu-py312:
+    git.url: https://github.com/red-hat-data-services/distributed-workloads
+    git.commit: 0c4253b125145cb64f8af9bc0345077ac3facd9a
+  odh-th-torch-cuda-py312:
+    git.url: https://github.com/red-hat-data-services/distributed-workloads
+    git.commit: 768fbaa9d949561173ccf7b693e5bdc67007b3de
+  odh-th-torch-rocm-py312:
+    git.url: https://github.com/red-hat-data-services/distributed-workloads
+    git.commit: 54bd0a9e61c57e06883d17feda7f9ed641115fe4
+  odh-trustyai-service-py:
+    git.url: https://github.com/red-hat-data-services/trustyai-service
+    git.commit: c1efb8f28f426373f3335f2543334df293d0c404

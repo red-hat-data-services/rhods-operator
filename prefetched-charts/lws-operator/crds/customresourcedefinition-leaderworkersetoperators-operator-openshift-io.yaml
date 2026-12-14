@@ -1,0 +1,263 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: leaderworkersetoperators.operator.openshift.io
+spec:
+  group: operator.openshift.io
+  names:
+    kind: LeaderWorkerSetOperator
+    listKind: LeaderWorkerSetOperatorList
+    plural: leaderworkersetoperators
+    singular: leaderworkersetoperator
+  scope: Cluster
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          description: LeaderWorkerSetOperator is the Schema for the LeaderWorkerSetOperator API
+          properties:
+            apiVersion:
+              description: |-
+                APIVersion defines the versioned schema of this representation of an object.
+                Servers should convert recognized schemas to the latest internal value, and
+                may reject unrecognized values.
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+              type: string
+            kind:
+              description: |-
+                Kind is a string value representing the REST resource this object represents.
+                Servers may infer this from the endpoint the client submits requests to.
+                Cannot be updated.
+                In CamelCase.
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+              type: string
+            metadata:
+              type: object
+            spec:
+              description: spec holds user settable values for configuration
+              properties:
+                logLevel:
+                  default: Normal
+                  description: |-
+                    logLevel is an intent based logging for an overall component.  It does not give fine grained control, but it is a
+                    simple way to manage coarse grained logging choices that operators have to interpret for their operands.
+
+                    Valid values are: "Normal", "Debug", "Trace", "TraceAll".
+                    Defaults to "Normal".
+                  enum:
+                    - ""
+                    - Normal
+                    - Debug
+                    - Trace
+                    - TraceAll
+                  type: string
+                managementState:
+                  description: managementState indicates whether and how the operator should manage the component
+                  pattern: ^(Managed|Unmanaged|Force|Removed)$
+                  type: string
+                nodePlacement:
+                  description: |-
+                    nodePlacement provides explicit control over the scheduling of lws-controller-manager pods.
+
+                    If unset, the operator does not inject nodeSelector or tolerations beyond the upstream operand manifest.
+
+                    When set, each specified field within nodePlacement replaces the corresponding field on the
+                    operand deployment pod template. Omitted fields within nodePlacement leave the upstream
+                    operand manifest values unchanged.
+                  properties:
+                    nodeSelector:
+                      additionalProperties:
+                        type: string
+                      description: |-
+                        nodeSelector is the node selector applied to lws-controller-manager pods.
+
+                        If set, the specified selector replaces the nodeSelector on the operand deployment pod template.
+
+                        If unset, the operand deployment keeps any nodeSelector from the upstream manifest.
+                      type: object
+                    tolerations:
+                      description: |-
+                        tolerations is a list of tolerations applied to lws-controller-manager pods.
+
+                        If set, the specified tolerations replace tolerations on the operand deployment pod template.
+
+                        If unset, the operand deployment keeps any tolerations from the upstream manifest.
+                      items:
+                        description: |-
+                          The pod this Toleration is attached to tolerates any taint that matches
+                          the triple <key,value,effect> using the matching operator <operator>.
+                        properties:
+                          effect:
+                            description: |-
+                              Effect indicates the taint effect to match. Empty means match all taint effects.
+                              When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+                            type: string
+                          key:
+                            description: |-
+                              Key is the taint key that the toleration applies to. Empty means match all taint keys.
+                              If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+                            type: string
+                          operator:
+                            description: |-
+                              Operator represents a key's relationship to the value.
+                              Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
+                              Exists is equivalent to wildcard for value, so that a pod can
+                              tolerate all taints of a particular category.
+                              Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+                            type: string
+                          tolerationSeconds:
+                            description: |-
+                              TolerationSeconds represents the period of time the toleration (which must be
+                              of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,
+                              it is not set, which means tolerate the taint forever (do not evict). Zero and
+                              negative values will be treated as 0 (evict immediately) by the system.
+                            format: int64
+                            type: integer
+                          value:
+                            description: |-
+                              Value is the taint value the toleration matches to.
+                              If the operator is Exists, the value should be empty, otherwise just a regular string.
+                            type: string
+                        type: object
+                      type: array
+                  type: object
+                observedConfig:
+                  description: |-
+                    observedConfig holds a sparse config that controller has observed from the cluster state.  It exists in spec because
+                    it is an input to the level for the operator
+                  nullable: true
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                operatorLogLevel:
+                  default: Normal
+                  description: |-
+                    operatorLogLevel is an intent based logging for the operator itself.  It does not give fine grained control, but it is a
+                    simple way to manage coarse grained logging choices that operators have to interpret for themselves.
+
+                    Valid values are: "Normal", "Debug", "Trace", "TraceAll".
+                    Defaults to "Normal".
+                  enum:
+                    - ""
+                    - Normal
+                    - Debug
+                    - Trace
+                    - TraceAll
+                  type: string
+                unsupportedConfigOverrides:
+                  description: |-
+                    unsupportedConfigOverrides overrides the final configuration that was computed by the operator.
+                    Red Hat does not support the use of this field.
+                    Misuse of this field could lead to unexpected behavior or conflict with other configuration options.
+                    Seek guidance from the Red Hat support before using this field.
+                    Use of this property blocks cluster upgrades, it must be removed before upgrading your cluster.
+                  nullable: true
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+              type: object
+            status:
+              description: status holds observed values from the cluster. They may not be overridden.
+              properties:
+                conditions:
+                  description: conditions is a list of conditions and their status
+                  items:
+                    description: OperatorCondition is just the standard condition fields.
+                    properties:
+                      lastTransitionTime:
+                        description: |-
+                          lastTransitionTime is the last time the condition transitioned from one status to another.
+                          This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                        format: date-time
+                        type: string
+                      message:
+                        type: string
+                      reason:
+                        type: string
+                      status:
+                        description: status of the condition, one of True, False, Unknown.
+                        enum:
+                          - "True"
+                          - "False"
+                          - Unknown
+                        type: string
+                      type:
+                        description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                        maxLength: 316
+                        pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                        type: string
+                    required:
+                      - lastTransitionTime
+                      - status
+                      - type
+                    type: object
+                  type: array
+                  x-kubernetes-list-map-keys:
+                    - type
+                  x-kubernetes-list-type: map
+                generations:
+                  description: generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
+                  items:
+                    description: GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
+                    properties:
+                      group:
+                        description: group is the group of the thing you're tracking
+                        type: string
+                      hash:
+                        description: hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps
+                        type: string
+                      lastGeneration:
+                        description: lastGeneration is the last generation of the workload controller involved
+                        format: int64
+                        type: integer
+                      name:
+                        description: name is the name of the thing you're tracking
+                        type: string
+                      namespace:
+                        description: namespace is where the thing you're tracking is
+                        type: string
+                      resource:
+                        description: resource is the resource type of the thing you're tracking
+                        type: string
+                    required:
+                      - group
+                      - name
+                      - namespace
+                      - resource
+                    type: object
+                  type: array
+                  x-kubernetes-list-map-keys:
+                    - group
+                    - resource
+                    - namespace
+                    - name
+                  x-kubernetes-list-type: map
+                latestAvailableRevision:
+                  description: latestAvailableRevision is the deploymentID of the most recent deployment
+                  format: int32
+                  type: integer
+                  x-kubernetes-validations:
+                    - message: must only increase
+                      rule: self >= oldSelf
+                observedGeneration:
+                  description: observedGeneration is the last generation change you've dealt with
+                  format: int64
+                  type: integer
+                readyReplicas:
+                  description: readyReplicas indicates how many replicas are ready and at the desired state
+                  format: int32
+                  type: integer
+                version:
+                  description: version is the level this availability applies to
+                  type: string
+              type: object
+          required:
+            - spec
+          type: object
+          x-kubernetes-validations:
+            - message: LeaderWorkerSetOperator is a singleton, .metadata.name must be 'cluster'
+              rule: self.metadata.name == 'cluster'
+      served: true
+      storage: true
+      subresources:
+        status: {}
