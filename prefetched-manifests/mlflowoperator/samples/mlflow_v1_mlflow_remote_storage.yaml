@@ -42,6 +42,10 @@ spec:
   startupProbe:
     failureThreshold: 30
 
+  # Optional timeout for each tracking server readiness check (default: 1 second).
+  # readinessProbe:
+  #   timeoutSeconds: 5
+
   # Remote database for metadata - using secret references (recommended for production)
   # This keeps credentials out of the CR and in a Kubernetes secret
   backendStoreUriFrom:
