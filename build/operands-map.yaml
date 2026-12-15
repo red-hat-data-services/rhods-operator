@@ -8,7 +8,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_AUTOML_IMAGE
   value: "quay.io/rhoai/odh-automl-rhel9@sha256:095581b1762e09e5e899c5e72eaa022eaccc6eae525b392c27ff71079bb65580"
 - name: RELATED_IMAGE_ODH_AUTORAG_IMAGE
-  value: "quay.io/rhoai/odh-autorag-rhel9@sha256:0829e3bb6a5e599a8f5e39aec7637e16b4a96b24fa37d40951f19472d6dfd193"
+  value: "quay.io/rhoai/odh-autorag-rhel9@sha256:af2ad528085b32b170b3bcba1730adeffdb75a5a0a519bedd1ac8e80a2c14ef6"
 - name: RELATED_IMAGE_ODH_AUTORAG_INFERENCE_IMAGE
   value: "quay.io/rhoai/odh-autorag-inference-rhel9@sha256:52af3c4febd32837121c2c52a758c41285776f08fc24d1d5d74f0caae8d43e1e"
 - name: RELATED_IMAGE_ODH_CLI_IMAGE
@@ -16,7 +16,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_CORE_BFF_IMAGE
   value: "quay.io/rhoai/odh-core-bff-rhel9@sha256:0f20da44aac9c25249ade9c946e1b33f6aff9fbec39b4c5211f7b785313371a3"
 - name: RELATED_IMAGE_ODH_DASHBOARD_IMAGE
-  value: "quay.io/rhoai/odh-dashboard-rhel9@sha256:a6c1f6481c71f364f7429160b348dd2f301fe5220bc19dd06c08a7dd86cd3893"
+  value: "quay.io/rhoai/odh-dashboard-rhel9@sha256:49eed5b524a9a67b0028a2180e7ff33780dcd2ec67614bfc3471cf76ef069e91"
 - name: RELATED_IMAGE_ODH_DASHBOARD_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-dashboard-operator-rhel9@sha256:2b0ba61e15b53ba03e8b507bc205e0b045e6b8cd965194d2823a596bcc12e039"
 - name: RELATED_IMAGE_ODH_DATA_CONNECT_HUB_CONTROLLER_IMAGE
@@ -140,11 +140,11 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_MODEL_SERVING_API_IMAGE
   value: "quay.io/rhoai/odh-model-serving-api-rhel9@sha256:c97f4a841ad5b599f058ceb9e5e52b39d5a7884230fa33b6f20b4ea643d12ea2"
 - name: RELATED_IMAGE_ODH_MOD_ARCH_AGENT_OPS_IMAGE
-  value: "quay.io/rhoai/odh-mod-arch-agent-ops-rhel9@sha256:579dfd1303e4727d7615aab79899b8c11ba0834fd9b6cf97e79ea06f390335e8"
+  value: "quay.io/rhoai/odh-mod-arch-agent-ops-rhel9@sha256:039fcf8b26f5f6ad894a206cca5c9590559885f6b39078b722fb6a798823cf4f"
 - name: RELATED_IMAGE_ODH_MOD_ARCH_AI_SAFETY_IMAGE
   value: "quay.io/rhoai/odh-mod-arch-ai-safety-rhel9@sha256:aff675955723f6f022b77080f8bc5995c6fda2a672c8e57ee071c176108f24f7"
 - name: RELATED_IMAGE_ODH_MOD_ARCH_AUTOML_IMAGE
-  value: "quay.io/rhoai/odh-mod-arch-automl-rhel9@sha256:62645b0614e58fbd40b2ef0f2bed09d8860e938ad92ead90b1f4b0101e557049"
+  value: "quay.io/rhoai/odh-mod-arch-automl-rhel9@sha256:3d993b8ccf44d6790f905fb76c7821481c66b4ab1bd423fd400380a702711ff4"
 - name: RELATED_IMAGE_ODH_MOD_ARCH_AUTORAG_IMAGE
   value: "quay.io/rhoai/odh-mod-arch-autorag-rhel9@sha256:6fb3d7f14c58336abe2aaddbf810597f15ba15ac90ecffaae2ade45db476e129"
 - name: RELATED_IMAGE_ODH_MOD_ARCH_DATA_CONNECT_HUB_IMAGE
@@ -196,7 +196,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_PIPELINE_RUNTIME_PYTORCH_CUDA_PY312_IMAGE
   value: "quay.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:94a1b10357c74621d9bd9ba163e53e954f6afed87a0e913fd147cfc8592c9a43"
 - name: RELATED_IMAGE_ODH_PIPELINE_RUNTIME_PYTORCH_LLMCOMPRESSOR_CUDA_PY312_IMAGE
-  value: "quay.io/rhoai/odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312-rhel9@sha256:359d522430ea6382b53dbf3571f4715f8dbd9b802701064f7b6492ded4ac9da3"
+  value: "quay.io/rhoai/odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312-rhel9@sha256:6fe1323ad3025bd9b3da7c7e3d64639cd5e5b5b5eeb35622083da6ff6e0e9a5f"
 - name: RELATED_IMAGE_ODH_PIPELINE_RUNTIME_TENSORFLOW_CUDA_PY312_IMAGE
   value: "quay.io/rhoai/odh-pipeline-runtime-tensorflow-cuda-py312-rhel9@sha256:0c2ee0194ef6626a6ed2936b0f4eeafd4c365575e05fd4d199f359ce5f7267a8"
 - name: RELATED_IMAGE_ODH_PRAXIS_AI_GRID_ENROLLMENT_IMAGE
@@ -252,9 +252,9 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_WORKBENCH_CODESERVER_MINIMAL_CPU_PY312_IMAGE
   value: "quay.io/rhoai/odh-workbench-codeserver-minimal-cpu-py312-rhel9@sha256:3a820b31364786c16c9a619fa1215003710c4d9eb57c6291d19ad7450cfd746d"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_DATASCIENCE_CPU_PY312_IMAGE
-  value: "quay.io/rhoai/odh-workbench-jupyter-datascience-cpu-py312-rhel9@sha256:8aecb16a357d031d2466785ef860932f11d5a78a4ba17085afadf9d2be68ef0f"
+  value: "quay.io/rhoai/odh-workbench-jupyter-datascience-cpu-py312-rhel9@sha256:d03e75910d3c399922dfa04887437d5d33d398b60d94440de59c0cedefe36afc"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_MINIMAL_CPU_PY312_IMAGE
-  value: "quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9@sha256:72e3b563f58ce7d273409bb281ebe7c441d307503e450f647af4c12af7aa2b0a"
+  value: "quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9@sha256:d44b82fdb5a1a8503832fe9e694e5267a4fde5031f412e1d8febace170434e34"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_MINIMAL_CUDA_PY312_IMAGE
   value: "quay.io/rhoai/odh-workbench-jupyter-minimal-cuda-py312-rhel9@sha256:559df3abcd495b4a0b7959f941a39ce89de7b5ba36b8930d8a47dc23b16c8d24"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_MINIMAL_ROCM_PY312_IMAGE
@@ -262,10 +262,10 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_PYTORCH_CUDA_PY312_IMAGE
   value: "quay.io/rhoai/odh-workbench-jupyter-pytorch-cuda-py312-rhel9@sha256:947f814ae24b54facf4ee27432da80d06079393bab3a426d60801a39599cbbc1"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_PYTORCH_LLMCOMPRESSOR_CUDA_PY312_IMAGE
-  value: "quay.io/rhoai/odh-workbench-jupyter-pytorch-llmcompressor-cuda-py312-rhel9@sha256:632fa1f2ca5cd70c646882def83a32d5d1f28d561be3a84f32fed9dbdb728a89"
+  value: "quay.io/rhoai/odh-workbench-jupyter-pytorch-llmcompressor-cuda-py312-rhel9@sha256:ea7167a06db3ded8a93b78c50ae9d0cdc8d38d9dee1dc9c325afdde23640e627"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_TENSORFLOW_CUDA_PY312_IMAGE
   value: "quay.io/rhoai/odh-workbench-jupyter-tensorflow-cuda-py312-rhel9@sha256:bbe2def4ad8726976a85f20d812e4bc82eece2b5cd3f511431ac18931ac47022"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_UNIVERSAL_CPU_PY312_IMAGE
-  value: "quay.io/rhoai/odh-workbench-jupyter-universal-cpu-py312-rhel9@sha256:9d1e0a71a0ee663fed774a03a656e2b0cf2e4a12e9c30d595f23b7bfc617441a"
+  value: "quay.io/rhoai/odh-workbench-jupyter-universal-cpu-py312-rhel9@sha256:78d5068855f8979b7ccc779c521deb9e8988538e6bf0f09997259b4d786fcd51"
 - name: RELATED_IMAGE_OSE_KUBE_RBAC_PROXY_IMAGE
   value: "quay.io/rhoai/odh-kube-auth-proxy-rhel9@sha256:f6104d9af5473348f411ebe3c099efaaef0325bfcfb62e8e0db784708ad8816f"
