@@ -1,0 +1,49 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: redhat-ods-applications
+resources:
+- ../rhoai
+- scoped-rbac.yaml
+patches:
+- target:
+    kind: ClusterRoleBinding
+    name: data-science-pipelines-operator-manager-rolebinding
+  patch: |-
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: data-science-pipelines-operator-manager-rolebinding
+    $patch: delete
+- target:
+    kind: ClusterRoleBinding
+    name: data-science-pipelines-operator-manager-argo-rolebinding
+  patch: |-
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: data-science-pipelines-operator-manager-argo-rolebinding
+    $patch: delete
+- target:
+    kind: Deployment
+    name: data-science-pipelines-operator-controller-manager
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: data-science-pipelines-operator-controller-manager
+    spec:
+      template:
+        spec:
+          containers:
+          - name: manager
+            env:
+            - name: DSPO_PLATFORM_MANAGED_RBAC
+              value: "true"
+            - name: DSPO_POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: DSPO_POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
