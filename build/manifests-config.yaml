@@ -35,7 +35,7 @@ map:
     dest: dashboard-operator
     type: chart
     git.url: https://github.com/red-hat-data-services/odh-dashboard
-    git.commit: 97f7ffbafda156494cdf8d63234431859ad0ac09
+    git.commit: 51064c221263dced17f14b5496db8a95c3f2bdb0
   odh-trainer-operator:
     src: rhoai/operator/config
     dest: trainer
@@ -131,6 +131,9 @@ additional_meta:
     git.url: https://github.com/red-hat-data-services/eval-hub-contrib
     git.commit: 9ada8d7069f0c6085da9a77dcc15e83af8f400ab
   odh-eval-hub-lighteval:
+    git.url: https://github.com/red-hat-data-services/eval-hub-contrib
+    git.commit: 9ada8d7069f0c6085da9a77dcc15e83af8f400ab
+  odh-eval-hub-promptfoo:
     git.url: https://github.com/red-hat-data-services/eval-hub-contrib
     git.commit: 9ada8d7069f0c6085da9a77dcc15e83af8f400ab
   odh-feast-mcp:
