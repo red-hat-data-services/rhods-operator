@@ -454,6 +454,17 @@ spec:
           - create
           - get
         - apiGroups:
+          - authorization.observability.openshift.io
+          resources:
+          - monitoringstacks
+          - prometheusrules
+          - servicemonitors
+          - thanosqueriers
+          verbs:
+          - create
+          - delete
+          - update
+        - apiGroups:
           - autoscaling
           resources:
           - horizontalpodautoscalers
