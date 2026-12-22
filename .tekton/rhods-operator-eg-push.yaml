@@ -43,7 +43,7 @@ spec:
   # The gate pins this fallback on its ephemeral branch; keep its destination
   # aligned with the EG Component and the matching monitor's output-image.
   - name: output-image
-    value: quay.io/rhoai/odh-rhel9-operator:odh-operator-{{target_branch}}-{{revision}}
+    value: quay.io/rhoai/odh-rhel10-operator:odh-operator-{{target_branch}}-{{revision}}
   - name: image-expires-after
     value: 30d
   - name: dockerfile
