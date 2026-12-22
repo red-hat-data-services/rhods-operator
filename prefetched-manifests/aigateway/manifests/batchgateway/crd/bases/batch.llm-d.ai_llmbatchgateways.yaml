@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.17.3
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: llmbatchgateways.batch.llm-d.ai
 spec:
   group: batch.llm-d.ai
@@ -1007,6 +1007,13 @@ spec:
                           in-flight requests during shutdown (e.g. "2m").
                         pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
                         type: string
+                      gateWaitTimeout:
+                        description: |-
+                          GateWaitTimeout is the maximum time a worker waits at a pool gate before
+                          the request is re-enqueued (e.g. "90s").
+                        maxLength: 32
+                        pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
+                        type: string
                       gcsSignedURLHosts:
                         description: |-
                           GCSSignedURLHosts lists the hosts the batch-gateway processor accepts in
@@ -1045,16 +1052,45 @@ spec:
                             pattern: ^https?://.+$
                             type: string
                         type: object
+                      maxResponseBytes:
+                        description: |-
+                          MaxResponseBytes limits the size of one inference response body. Zero
+                          means unlimited.
+                        format: int64
+                        minimum: 0
+                        type: integer
                       modelServerMonitor:
                         description: ModelServerMonitor configs a PodMonitor that
                           scrapes model server metrics.
                         properties:
                           enabled:
                             type: boolean
+                          inferencePool:
+                            description: |-
+                              InferencePool is the fallback pool name written into the metrics when
+                              a model-server pod does not carry the inference_pool label.
+                            maxLength: 253
+                            type: string
                           interval:
                             default: 15s
                             pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
                             type: string
+                          namespaceSelector:
+                            description: NamespaceSelector selects the namespaces
+                              to scrape for model server metrics.
+                            properties:
+                              any:
+                                description: Any selects all namespaces.
+                                type: boolean
+                              matchNames:
+                                description: MatchNames selects the listed namespaces.
+                                items:
+                                  maxLength: 63
+                                  type: string
+                                maxItems: 32
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
                           path:
                             default: /metrics
                             maxLength: 2048
@@ -1142,6 +1178,39 @@ spec:
                               description: AsyncQueueConfig configures a single async-processor
                                 request queue.
                               properties:
+                                deadlineScaling:
+                                  description: |-
+                                    DeadlineScaling enables the experimental KEDA-oriented
+                                    required-replicas gauge for this queue.
+                                  properties:
+                                    coldStartSeconds:
+                                      default: 0
+                                      description: ColdStartSeconds is how long a
+                                        new replica takes to start serving.
+                                      minimum: 0
+                                      type: number
+                                    maxReplicas:
+                                      description: MaxReplicas caps the gauge value.
+                                      format: int32
+                                      minimum: 1
+                                      type: integer
+                                    safetyFactor:
+                                      default: 0
+                                      description: |-
+                                        SafetyFactor shrinks usable serving time before each deadline bucket.
+                                        Zero means 1.
+                                      maximum: 1
+                                      minimum: 0
+                                      type: number
+                                    throughputRps:
+                                      description: ThroughputRPS is the number of
+                                        queue items one replica completes per second.
+                                      minimum: 0.001
+                                      type: number
+                                  required:
+                                  - maxReplicas
+                                  - throughputRps
+                                  type: object
                                 gateParams:
                                   additionalProperties:
                                     type: string
@@ -1196,6 +1265,26 @@ spec:
                         format: int32
                         minimum: 0
                         type: integer
+                      requestMergePolicyConfig:
+                        description: |-
+                          RequestMergePolicyConfig selects the request merge policy and its
+                          parameters.
+                        properties:
+                          parameters:
+                            additionalProperties:
+                              x-kubernetes-preserve-unknown-fields: true
+                            description: |-
+                              Parameters contains the policy's settings as JSON values. Nested values,
+                              such as tier-priority lane_objectives, are supported.
+                            type: object
+                          type:
+                            description: Type is the merge policy type, for example
+                              "random-robin" or "tier-priority".
+                            maxLength: 253
+                            type: string
+                        required:
+                        - type
+                        type: object
                       resources:
                         description: Resources defines CPU and memory requests/limits
                           for the async-processor container.
@@ -1256,6 +1345,17 @@ spec:
                               More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
                             type: object
                         type: object
+                      resultHeaderPrefixes:
+                        description: |-
+                          ResultHeaderPrefixes are the response header prefixes copied into the
+                          async result metadata.
+                        items:
+                          maxLength: 253
+                          minLength: 1
+                          type: string
+                        maxItems: 32
+                        type: array
+                        x-kubernetes-list-type: set
                       resultPollTimeout:
                         description: |-
                           ResultPollTimeout is the maximum time the batch-gateway processor waits
@@ -1310,6 +1410,39 @@ spec:
                               description: AsyncQueueConfig configures a single async-processor
                                 request queue.
                               properties:
+                                deadlineScaling:
+                                  description: |-
+                                    DeadlineScaling enables the experimental KEDA-oriented
+                                    required-replicas gauge for this queue.
+                                  properties:
+                                    coldStartSeconds:
+                                      default: 0
+                                      description: ColdStartSeconds is how long a
+                                        new replica takes to start serving.
+                                      minimum: 0
+                                      type: number
+                                    maxReplicas:
+                                      description: MaxReplicas caps the gauge value.
+                                      format: int32
+                                      minimum: 1
+                                      type: integer
+                                    safetyFactor:
+                                      default: 0
+                                      description: |-
+                                        SafetyFactor shrinks usable serving time before each deadline bucket.
+                                        Zero means 1.
+                                      maximum: 1
+                                      minimum: 0
+                                      type: number
+                                    throughputRps:
+                                      description: ThroughputRPS is the number of
+                                        queue items one replica completes per second.
+                                      minimum: 0.001
+                                      type: number
+                                  required:
+                                  - maxReplicas
+                                  - throughputRps
+                                  type: object
                                 gateParams:
                                   additionalProperties:
                                     type: string
@@ -1584,6 +1717,12 @@ spec:
                         description: Resumable holds tunables for the resumable batch
                           pipeline.
                         properties:
+                          checkpointConcurrency:
+                            description: CheckpointConcurrency bounds parallel result
+                              checkpoints within one batch.
+                            format: int32
+                            minimum: 1
+                            type: integer
                           finalizeConcurrency:
                             description: FinalizeConcurrency bounds parallel result-object
                               fetches during finalization.

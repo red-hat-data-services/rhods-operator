@@ -62,6 +62,7 @@ spec:
       progressUpdateInterval: 15s
       resumable:
         leaseDuration: 5m
+        # checkpointConcurrency: 64
         finalizeConcurrency: 16
         finalizeTimeout: 30m
       # Component-level override of spec.extraEndpoints.
@@ -80,7 +81,24 @@ spec:
       # - storage.googleapis.com
       concurrency: 8
       drainTimeout: 2m
+      # gateWaitTimeout: 5m
       resultPollTimeout: 30s
+      # resultHeaderPrefixes:
+      # - x-vllm-omni-
+      # - x-audio-
+      # maxResponseBytes: 104857600
+      # requestMergePolicyConfig:
+      #   type: tier-priority
+      #   parameters:
+      #     tier_label: tier
+      #     # Values are InferenceObjective names; replace them with your own.
+      #     lane_objectives:
+      #       reserved-interactive: reserved-interactive
+      #       reserved-async: reserved-async
+      #       reserved-batch: reserved-batch
+      #       overflow-interactive: overflow-interactive
+      #       overflow-async: overflow-async
+      #       overflow-batch: overflow-batch
       inferenceGateway:
         url: http://epp.default.svc:8081
       redis:
@@ -100,6 +118,11 @@ spec:
           gateParams:
             prometheus_url: http://prometheus:9090
             saturation_threshold: "0.8"
+          # deadlineScaling:
+          #   throughputRps: 2.5
+          #   coldStartSeconds: 120
+          #   maxReplicas: 8
+          #   safetyFactor: 0.8
         - name: "llm-d-async:requests:whisper-pool"
           workerPoolID: default
           gateType: prometheus-saturation
@@ -155,6 +178,10 @@ spec:
       #   port: modelserver
       #   path: /metrics
       #   interval: 15s
+      #   namespaceSelector:
+      #     matchNames:
+      #     - llm-d-optimized-baseline
+      #   inferencePool: optimized-baseline
   gc:
     interval: 30m
 ---
