@@ -1,6 +1,11 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
+  annotations:
+    ignore-check.kube-linter.io/access-to-create-pods: expected - the operator provisions
+      the Internal PostgreSQL StatefulSet
+    ignore-check.kube-linter.io/access-to-secrets: expected - the operator writes
+      claim connection Secrets
   labels:
     app.kubernetes.io/name: opendatahub-db-operator
   name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "manager-rolebinding")
@@ -33,6 +38,9 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
+  annotations:
+    ignore-check.kube-linter.io/sa-subject-exists: platform-provided identity - the
+      ODH observability collector ServiceAccount is created outside this chart
   name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "metrics-reader-binding")
     }}'
 roleRef:

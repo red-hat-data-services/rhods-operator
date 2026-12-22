@@ -1,6 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  annotations:
+    ignore-check.kube-linter.io/mutable-tag: expected - the manager image uses the
+      odh-stable channel tag; the ODH operator pins a digest at install time
   labels:
     app.kubernetes.io/name: opendatahub-db-operator
   name: odh-db-operator-operator

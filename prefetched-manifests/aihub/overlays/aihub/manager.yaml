@@ -63,6 +63,10 @@ spec:
             value: ""
           - name: RELATED_IMAGE_ODH_MODEL_REGISTRY_JOB_ASYNC_UPLOAD_IMAGE
             value: quay.io/opendatahub/model-registry-job-async-upload:latest
+        ports:
+        - containerPort: 8081
+          name: health
+          protocol: TCP
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

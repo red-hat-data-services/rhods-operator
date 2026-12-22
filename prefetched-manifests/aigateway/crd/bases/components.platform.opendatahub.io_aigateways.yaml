@@ -77,6 +77,18 @@ spec:
                     - Removed
                     type: string
                 type: object
+              metering:
+                description: Metering controls the AI Metering Service sub-component.
+                properties:
+                  managementState:
+                    default: Removed
+                    description: ManagementState controls whether the AI Metering
+                      Service is deployed.
+                    enum:
+                    - Managed
+                    - Removed
+                    type: string
+                type: object
               modelsAsAService:
                 description: ModelsAsAService controls the Models as a Service sub-component.
                 properties:

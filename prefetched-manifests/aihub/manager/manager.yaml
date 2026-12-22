@@ -109,6 +109,10 @@ spec:
             value: ""
           - name: HTTPROUTE_NAMESPACE
             value: ""
+        ports:
+        - containerPort: 8081
+          name: health
+          protocol: TCP
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
