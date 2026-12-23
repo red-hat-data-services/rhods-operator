@@ -4,7 +4,7 @@ map:
     dest: workbenches
     type: chart
     git.url: https://github.com/red-hat-data-services/workbenches-operator
-    git.commit: fd7f8b01b8344431452bdc7594b5d39b9218d436
+    git.commit: 966ae051045e99adbb5bbacab6aafc6e2a9e7411
   odh-kserve-module-operator:
     src: kserve-module/config
     dest: kserve-module-operator
@@ -19,7 +19,7 @@ map:
     src: ray-operator/config
     dest: ray
     git.url: https://github.com/red-hat-data-services/kuberay
-    git.commit: 76b2c70feeeb8dbfb0971b617c4c2e53ebc69454
+    git.commit: 1dcf5bef40bdf68ffebd881e790c83d777a82b14
   odh-trustyai-service-operator:
     src: config
     dest: trustyai
@@ -101,10 +101,10 @@ additional_meta:
     git.commit: 5d62fe9a4ea7e05f537a83bc2ff1a526f4cc411f
   odh-data-science-pipelines-argo-argoexec:
     git.url: https://github.com/red-hat-data-services/argo-workflows
-    git.commit: f0a80f4fb396bec91d867e05f41a60abd6b38a3d
+    git.commit: 8af51f7dc4d87e718d437cce0c4eb303e2323775
   odh-data-science-pipelines-argo-workflowcontroller:
     git.url: https://github.com/red-hat-data-services/argo-workflows
-    git.commit: 0ce28a8f4da643b412eabc5deba4c5649b791e91
+    git.commit: 8af51f7dc4d87e718d437cce0c4eb303e2323775
   odh-eval-hub:
     git.url: https://github.com/red-hat-data-services/eval-hub
     git.commit: 1c980f491b329dc40e8d34fb4dea7577680c04c9
@@ -212,7 +212,7 @@ additional_meta:
     git.commit: 24d730d996a335314d40db6962f93055a982f493
   odh-ml-pipelines-persistenceagent-v2:
     git.url: https://github.com/red-hat-data-services/data-science-pipelines
-    git.commit: 24d730d996a335314d40db6962f93055a982f493
+    git.commit: bc40cbca28a361710ac7691378bb2e906ca26f68
   odh-ml-pipelines-scheduledworkflow-v2:
     git.url: https://github.com/red-hat-data-services/data-science-pipelines
     git.commit: 4abe7c64dbcaa1c8e919396c0efbb1441e92d417
@@ -275,7 +275,7 @@ additional_meta:
     git.commit: e71490794a27ed1cae7add44701f27053cf0926d
   odh-pipelines-components:
     git.url: https://github.com/red-hat-data-services/pipelines-components
-    git.commit: cd8a7d1b63b31c29306408e9863e666e770f0800
+    git.commit: c37bebc1d01815ce9538fd9da519660e0b068cdf
   odh-pipeline-runtime-datascience-cpu-py312:
     git.url: https://github.com/red-hat-data-services/notebooks
     git.commit: 1fdd0271319561f9255e41a80da409286b4b733d
@@ -305,7 +305,7 @@ additional_meta:
     git.commit: 697aaacda804edf71b2befc0fbb80842600df67d
   odh-ta-lmes-driver:
     git.url: https://github.com/red-hat-data-services/trustyai-service-operator
-    git.commit: c2e61a6d29d2e4c065a02e2c331d10dc6fb4f12f
+    git.commit: b6405e5446c713dd18ae156c496f8471ab206006
   odh-ta-lmes-job:
     git.url: https://github.com/red-hat-data-services/lm-evaluation-harness
     git.commit: fc66c45a738deafdad96cff01629eddb848d97c4

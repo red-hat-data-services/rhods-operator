@@ -18,9 +18,9 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_DASHBOARD_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-dashboard-operator-rhel9@sha256:a51bad4cdb62dfd6133eaafd1c55dadddf18f090a5e01aaab332d025c26289d4"
 - name: RELATED_IMAGE_ODH_DATA_SCIENCE_PIPELINES_ARGO_ARGOEXEC_IMAGE
-  value: "quay.io/rhoai/odh-data-science-pipelines-argo-argoexec-rhel9@sha256:12dd0ec9cb47359d682b4e069fdbe1c370ddd71162f31c0edbddf3ef8dc3d227"
+  value: "quay.io/rhoai/odh-data-science-pipelines-argo-argoexec-rhel9@sha256:762e59f25336f527f926c2ba138a9dbe7becf1dea36cc339bd98b1ebfb7bf14f"
 - name: RELATED_IMAGE_ODH_DATA_SCIENCE_PIPELINES_ARGO_WORKFLOWCONTROLLER_IMAGE
-  value: "quay.io/rhoai/odh-data-science-pipelines-argo-workflowcontroller-rhel9@sha256:6a66953fa444121ffae8c81e1cc55cfcf6edcb8c14134bf8aa3c4812029a0bec"
+  value: "quay.io/rhoai/odh-data-science-pipelines-argo-workflowcontroller-rhel9@sha256:ba0a0ff6391c661ca1f210c8ee32ed801097159e24c5d658e4da21cf7fe832b7"
 - name: RELATED_IMAGE_ODH_DATA_SCIENCE_PIPELINES_OPERATOR_CONTROLLER_IMAGE
   value: "quay.io/rhoai/odh-data-science-pipelines-operator-controller-rhel9@sha256:f524ad308c4bc2f5151d9ea49f9a24a52c3d82986b9ff3821d5fd748bc52bb3a"
 - name: RELATED_IMAGE_ODH_EVAL_HUB_IMAGE
@@ -56,7 +56,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_KSERVE_STORAGE_INITIALIZER_IMAGE
   value: "quay.io/rhoai/odh-kserve-storage-initializer-rhel9@sha256:fb69bbdc14cc908013717919a7e35a806da5cdd621bfb8679411483760211a6a"
 - name: RELATED_IMAGE_ODH_KUBERAY_OPERATOR_CONTROLLER_IMAGE
-  value: "quay.io/rhoai/odh-kuberay-operator-controller-rhel9@sha256:298c92d670922194586adf24623346ad353821501bb87dc6168c8fb48f7ae1c6"
+  value: "quay.io/rhoai/odh-kuberay-operator-controller-rhel9@sha256:4cce2fef538694c0702b17aee0bd2643c9716f299b3d22463e21549329199072"
 - name: RELATED_IMAGE_ODH_KUBE_AUTH_PROXY_IMAGE
   value: "quay.io/rhoai/odh-kube-auth-proxy-rhel9@sha256:53f0fea874c00e3dacba15b455d6f43c84afb064afe64432862c10c9f2a253c4"
 - name: RELATED_IMAGE_ODH_KUBE_RBAC_PROXY_IMAGE
@@ -104,7 +104,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_LAUNCHER_IMAGE
   value: "quay.io/rhoai/odh-ml-pipelines-launcher-rhel9@sha256:7ead07c4f028c86420f1337dad37c749cb95db69ee768cb63fe5bb12f5eaca72"
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_PERSISTENCEAGENT_V2_IMAGE
-  value: "quay.io/rhoai/odh-ml-pipelines-persistenceagent-v2-rhel9@sha256:00b3f39c000d5d5c53b43a6fb1b2547f19d035d8a98ff7580aeaec7eb16c925a"
+  value: "quay.io/rhoai/odh-ml-pipelines-persistenceagent-v2-rhel9@sha256:0bf2b26ecff5541d3f3c6a0b575367cbcf4cd4f3e014c9eaf922e617f2596c85"
 - name: RELATED_IMAGE_ODH_ML_PIPELINES_SCHEDULEDWORKFLOW_V2_IMAGE
   value: "quay.io/rhoai/odh-ml-pipelines-scheduledworkflow-v2-rhel9@sha256:2332079a16a8429a3890c57e5c690425c2e841ad08f78ab3c8dc9858df6ea309"
 - name: RELATED_IMAGE_ODH_MODEL_CONTROLLER_IMAGE
@@ -150,7 +150,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_OPENVINO_MODEL_SERVER_IMAGE
   value: "quay.io/rhoai/odh-openvino-model-server-rhel9@sha256:c200df55ea363580453a148482e9f9f5f440401d9f7a70e2bcb3d073ca744d03"
 - name: RELATED_IMAGE_ODH_PIPELINES_COMPONENTS_IMAGE
-  value: "quay.io/rhoai/odh-pipelines-components-rhel9@sha256:7b3f1306399e76d495256191549b77604f75de8ac9853ffb2121b8049b152902"
+  value: "quay.io/rhoai/odh-pipelines-components-rhel9@sha256:952fe799c168b2bce925a2a614171fb59d52214fc1a443cfe9013f0f663888c4"
 - name: RELATED_IMAGE_ODH_PIPELINE_RUNTIME_DATASCIENCE_CPU_PY312_IMAGE
   value: "quay.io/rhoai/odh-pipeline-runtime-datascience-cpu-py312-rhel9@sha256:e5e4c683fe3b80cd9f700c88081eae62f6847f5d9d3e28bc0a35241c697009cc"
 - name: RELATED_IMAGE_ODH_PIPELINE_RUNTIME_MINIMAL_CPU_PY312_IMAGE
@@ -172,7 +172,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_SPARK_OPERATOR_IMAGE
   value: "quay.io/rhoai/odh-spark-operator-rhel9@sha256:8069caf721fa31f5596b2586e7b594a708061b5eff6481e00db8d83bb803f9ba"
 - name: RELATED_IMAGE_ODH_TA_LMES_DRIVER_IMAGE
-  value: "quay.io/rhoai/odh-ta-lmes-driver-rhel9@sha256:f695fa68977648ff0c9be1ccd0f2cf385fd8d3424cf925756d18d24b62e610b3"
+  value: "quay.io/rhoai/odh-ta-lmes-driver-rhel9@sha256:326b8c86f27c671f69a06f2c6d95562aa5e4727bbf7ebe75de723ef04e0cb0d3"
 - name: RELATED_IMAGE_ODH_TA_LMES_JOB_IMAGE
   value: "quay.io/rhoai/odh-ta-lmes-job-rhel9@sha256:e00afee37dd9e592da0d87d2fc2cdf302e330ede1722c8361b01caa185493fa5"
 - name: RELATED_IMAGE_ODH_TH_TORCH_CPU_PY312_IMAGE
@@ -206,7 +206,7 @@ relatedImages:
 - name: RELATED_IMAGE_ODH_VLLM_CPU_IMAGE
   value: "quay.io/rhoai/odh-vllm-cpu-rhel9@sha256:68a046ba88ea45cdfeebede63f550d9acd0ee752aacdf8010a87bd60c5417574"
 - name: RELATED_IMAGE_ODH_WORKBENCHES_OPERATOR_IMAGE
-  value: "quay.io/rhoai/odh-workbenches-operator-rhel9@sha256:dce130a155ebae82f7076de7ab3fb72d4ea3f0e65b70cfb44579cc319cf7288d"
+  value: "quay.io/rhoai/odh-workbenches-operator-rhel9@sha256:b0a314262ed5cfb1133d9198c544b7e0eceacc6e07b9882cbdddefab53ddda40"
 - name: RELATED_IMAGE_ODH_WORKBENCH_CODESERVER_DATASCIENCE_CPU_PY312_IMAGE
   value: "quay.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9@sha256:c9f2e5dfde9e2bd2fe6960830fae6216b2439675dc7e36f4fa7cc16cd98783b4"
 - name: RELATED_IMAGE_ODH_WORKBENCH_JUPYTER_DATASCIENCE_CPU_PY312_IMAGE
