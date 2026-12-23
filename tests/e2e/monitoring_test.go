@@ -9,6 +9,8 @@ import (
 	gTypes "github.com/onsi/gomega/types"
 	operatorv1 "github.com/openshift/api/operator/v1"
 	"github.com/stretchr/testify/require"
+	appsv1 "k8s.io/api/apps/v1"
+	authorizationv1 "k8s.io/api/authorization/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -180,8 +182,52 @@ func (tc *MonitoringTestCtx) runMetricsAndMonitoringStackTests(t *testing.T) {
 		t.Run("Test Metrics Replicas Configuration", tc.ValidateMonitoringStackCRMetricsReplicasUpdate)
 		t.Run("Test Prometheus rules lifecycle", tc.ValidatePrometheusRulesLifecycle)
 		t.Run("Test Prometheus Self ServiceMonitor TLS Fix", tc.ValidatePrometheusSelfServiceMonitorTLSFix)
+		t.Run("Scope ServiceMonitor token-file access to the monitoring namespace", tc.ValidateServiceMonitorTokenFileAccess)
 		t.Run("Test ownerReference and resourceVersion stability", tc.ValidateReconciliationStability)
 	})
+}
+
+func (tc *MonitoringTestCtx) ValidateServiceMonitorTokenFileAccess(t *testing.T) {
+	t.Helper()
+
+	const monitor = "opendatahub-operator-metrics"
+	tc.EnsureResourceExists(WithMinimalObject(gvk.ServiceMonitor, types.NamespacedName{
+		Namespace: tc.MonitoringNamespace,
+		Name:      monitor,
+	}))
+
+	deployment := &appsv1.Deployment{}
+	require.NoError(t, tc.Client().Get(tc.Context(), types.NamespacedName{
+		Namespace: tc.OperatorNamespace,
+		Name:      tc.getControllerDeploymentName(),
+	}, deployment))
+	operator := "system:serviceaccount:" + deployment.Namespace + ":" + deployment.Spec.Template.Spec.ServiceAccountName
+	for _, check := range []struct {
+		namespace string
+		name      string
+		verb      string
+		allowed   bool
+	}{
+		{namespace: tc.MonitoringNamespace, verb: "create", allowed: true},
+		{namespace: tc.MonitoringNamespace, verb: "update", name: monitor, allowed: true},
+		{namespace: tc.MonitoringNamespace, verb: "update", name: "unrelated-monitor"},
+		{namespace: metav1.NamespaceSystem, verb: "create"},
+	} {
+		review := &authorizationv1.SubjectAccessReview{Spec: authorizationv1.SubjectAccessReviewSpec{
+			User:   operator,
+			Groups: []string{"system:serviceaccounts", "system:serviceaccounts:" + deployment.Namespace, "system:authenticated"},
+			ResourceAttributes: &authorizationv1.ResourceAttributes{
+				Group:       "authorization.observability.openshift.io",
+				Resource:    "servicemonitors",
+				Subresource: "bearertokenfile",
+				Verb:        check.verb,
+				Namespace:   check.namespace,
+				Name:        check.name,
+			},
+		}}
+		require.NoError(t, tc.Client().Create(tc.Context(), review))
+		require.Equal(t, check.allowed, review.Status.Allowed, "%s %s/%s", check.verb, check.namespace, check.name)
+	}
 }
 
 func (tc *MonitoringTestCtx) runOpenTelemetryCollectorTests(t *testing.T) {

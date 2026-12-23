@@ -70,6 +70,11 @@ package dscinitialization
 //+kubebuilder:rbac:groups=perses.dev,resources=persesdatasources/status,verbs=get;update;patch
 //+kubebuilder:rbac:groups=perses.dev,resources=persesdatasources/finalizers,verbs=update
 
+// COO admission checks these virtual permissions in addition to native RBAC.
+// +kubebuilder:rbac:groups=authorization.observability.openshift.io,resources=monitoringstacks;perses;persesdashboards;persesdatasources,verbs=create;update;delete
+// +kubebuilder:rbac:groups=authorization.observability.openshift.io,resources=servicemonitors;servicemonitors/crossnamespace,verbs=create;update;delete
+// +kubebuilder:rbac:groups=authentication.k8s.io,resources=selfsubjectreviews,verbs=create
+
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors/status,verbs=get;update;patch
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors/finalizers,verbs=update
