@@ -5,7 +5,7 @@ This chart installs the odh-observability operator, which manages the full obser
 The chart deploys:
 - Operator Deployment
 - ServiceAccount
-- ClusterRole and ClusterRoleBinding
+- ClusterRole and ClusterRoleBinding, plus a COO writer Role and RoleBinding in the monitoring namespace
 - Monitoring CRD (`services.platform.opendatahub.io/v1alpha1`)
 
 ## Prerequisites
@@ -24,6 +24,7 @@ helm install odh-observability charts/odh-observability \
 ```
 
 After installation, create a [Monitoring CR](../../config/samples/) to configure the observability stack.
+If `monitoringNamespace` differs from `operatorNamespace`, create it before installing the chart so Helm can install the COO writer Role there.
 
 ## Uninstall
 
@@ -111,6 +112,8 @@ webhookIngressCIDRs:
 ### Metrics scrape settings
 
 `metrics.serviceMonitor.enabled` stays `false` until a deployment turns it on, and only after the `monitoring.rhobs` ServiceMonitor CRD exists. `metrics.serviceMonitor.apiVersion` selects that CRD.
+For COO 1.5.7 and later, the identity applying the chart also needs [COO write authorization](https://github.com/rhobs/observability-operator/blob/release-coo-1.5/docs/user-guides/cr-authorization.md)
+for this ServiceMonitor when enabled. The chart's COO writer binding is for the observability operator's own resources.
 
 `metrics.prometheusServiceAccount` must be the Prometheus ServiceAccount in `monitoringNamespace`. The default matches the data-science MonitoringStack account (`<monitoringstack-name>-prometheus`). A mismatch returns 403 on scrape. The NetworkPolicy still allows the connection, so the pod and the policy both look healthy.
 
