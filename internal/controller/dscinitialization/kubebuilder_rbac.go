@@ -65,6 +65,16 @@ package dscinitialization
 //+kubebuilder:rbac:groups=monitoring.rhobs,resources=thanosqueriers/status,verbs=get;update;patch
 //+kubebuilder:rbac:groups=monitoring.rhobs,resources=thanosqueriers/finalizers,verbs=update
 
+// The Cluster Observability Operator 1.5.7+ gates writes to its protected custom resources with
+// the ValidatingAdmissionPolicy 'authorize-cr-writes.observability.openshift.io' (CVE-2026-133354
+// mitigation, rhobs/observability-operator#1395). On top of the native RBAC above, writers must
+// hold create/update/delete permissions on the matching virtual resources of the
+// authorization.observability.openshift.io group in the target namespace. Grant the virtual
+// counterparts of every monitoring.rhobs resource this operator creates so the monitoring stack
+// (MonitoringStack, ThanosQuerier, ServiceMonitors, PrometheusRules) can be reconciled on
+// clusters shipping COO 1.5.7+ (see RHAI-155293).
+//+kubebuilder:rbac:groups=authorization.observability.openshift.io,resources=monitoringstacks;thanosqueriers;servicemonitors;prometheusrules,verbs=create;update;delete
+
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors/status,verbs=get;update;patch
 //+kubebuilder:rbac:groups=opentelemetry.io,resources=opentelemetrycollectors/finalizers,verbs=update
