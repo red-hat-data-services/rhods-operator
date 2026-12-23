@@ -137,6 +137,14 @@ rules:
   - update
   - watch
 - apiGroups:
+  - authorization.observability.openshift.io
+  resources:
+  - persesdashboards
+  verbs:
+  - create
+  - delete
+  - update
+- apiGroups:
   - batch
   resources:
   - jobs
