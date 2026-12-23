@@ -1,0 +1,55 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    ignore-check.kube-linter.io/access-to-create-pods: expected - the operator provisions
+      the Internal PostgreSQL StatefulSet
+    ignore-check.kube-linter.io/access-to-secrets: expected - the operator writes
+      claim connection Secrets
+  labels:
+    app.kubernetes.io/name: opendatahub-db-operator
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "manager-rolebinding")
+    }}'
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "manager-role")
+    }}'
+subjects:
+- kind: ServiceAccount
+  name: {{ default (include "chart.fullname" .) .Values.serviceAccount.name }}
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "metrics-auth-rolebinding")
+    }}'
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "metrics-auth-role")
+    }}'
+subjects:
+- kind: ServiceAccount
+  name: {{ default (include "chart.fullname" .) .Values.serviceAccount.name }}
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    ignore-check.kube-linter.io/sa-subject-exists: platform-provided identity - the
+      ODH observability collector ServiceAccount is created outside this chart
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "metrics-reader-binding")
+    }}'
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: '{{ include "chart.clusterResourceName" (dict "root" . "suffix" "metrics-reader")
+    }}'
+subjects:
+- kind: ServiceAccount
+  name: '{{ .Values.monitoring.serviceMonitor.collector.serviceAccount.name }}'
+  namespace: '{{ .Values.monitoring.serviceMonitor.collector.serviceAccount.namespace
+    }}'
