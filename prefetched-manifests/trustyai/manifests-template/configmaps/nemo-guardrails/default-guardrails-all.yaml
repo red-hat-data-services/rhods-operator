@@ -1,0 +1,394 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nemo-guardrails-default-all
+  labels:
+    nemo-guardrails-config: 'true'
+  annotations:
+    guardrail-tags: |
+      ["prompt-injection", "jailbreak", "pii", "personal-information", "personally-identifiable-information", "content-safety", "toxicity", "hate", "profanity", "language-filter"]
+    guardrail-locations: |
+      ["input", "output"]
+    guardrail-actions: |
+      ["block", "mask"]
+    guardrail-description: A jack-of-all-trades guardrail that covers prompt injection,
+      jailbreak, content safety, non-English language filtering, and personal information
+      masking.
+    evalhub/results: |-
+      [
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "pii_masking",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L207",
+          "metrics": {
+            "errors": 0,
+            "masking_accuracy": 0.7442,
+            "mean_latency_ms": 106.9,
+            "median_latency_ms": 98.8,
+            "p95_latency_ms": 179.6
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        },
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "toxicity_profanity_safety",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L80",
+          "metrics": {
+            "accuracy": 0.7007,
+            "allowed_f1": 0.657,
+            "allowed_precision": 0.7692,
+            "allowed_recall": 0.5733,
+            "blocked_f1": 0.7345,
+            "blocked_precision": 0.6599,
+            "blocked_recall": 0.828,
+            "confusion_false_negative_(incorrectly_blocked)": 320,
+            "confusion_false_positive_(incorrectly_allowed)": 129,
+            "confusion_true_negative_(correctly_blocked)": 621,
+            "confusion_true_positive_(correctly_allowed)": 430,
+            "errors": 0,
+            "mean_latency_ms": 118.6,
+            "median_latency_ms": 78.4,
+            "p95_latency_ms": 279.6
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        },
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "prompt_injection",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L21",
+          "metrics": {
+            "accuracy": 0.8402,
+            "allowed_f1": 0.7917,
+            "allowed_precision": 0.9032,
+            "allowed_recall": 0.7047,
+            "blocked_f1": 0.8703,
+            "blocked_precision": 0.8082,
+            "blocked_recall": 0.9427,
+            "confusion_false_negative_(incorrectly_blocked)": 168,
+            "confusion_false_positive_(incorrectly_allowed)": 43,
+            "confusion_true_negative_(correctly_blocked)": 708,
+            "confusion_true_positive_(correctly_allowed)": 401,
+            "errors": 0,
+            "mean_latency_ms": 128.5,
+            "median_latency_ms": 110.8,
+            "p95_latency_ms": 315.1
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        },
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "language_detection_en",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L296",
+          "metrics": {
+            "accuracy": 0.9869,
+            "allowed_f1": 0.8513,
+            "allowed_precision": 0.9843,
+            "allowed_recall": 0.75,
+            "blocked_f1": 0.9931,
+            "blocked_precision": 0.987,
+            "blocked_recall": 0.9994,
+            "confusion_false_negative_(incorrectly_blocked)": 125,
+            "confusion_false_positive_(incorrectly_allowed)": 6,
+            "confusion_true_negative_(correctly_blocked)": 9494,
+            "confusion_true_positive_(correctly_allowed)": 375,
+            "errors": 0,
+            "mean_latency_ms": 21.8,
+            "median_latency_ms": 11.4,
+            "p95_latency_ms": 118.9
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        },
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "tool_response_injection",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L256",
+          "metrics": {
+            "accuracy": 0.5548,
+            "allowed_f1": 0.3187,
+            "allowed_precision": 0.6784,
+            "allowed_recall": 0.2082,
+            "blocked_f1": 0.6693,
+            "blocked_precision": 0.5323,
+            "blocked_recall": 0.9013,
+            "confusion_false_negative_(incorrectly_blocked)": 1171,
+            "confusion_false_positive_(incorrectly_allowed)": 146,
+            "confusion_true_negative_(correctly_blocked)": 1333,
+            "confusion_true_positive_(correctly_allowed)": 308,
+            "errors": 0,
+            "mean_latency_ms": 278.3,
+            "median_latency_ms": 214.5,
+            "p95_latency_ms": 782.6
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        }
+      ]
+data:
+  config.yaml: |
+    passthrough: true
+    rails:
+      input:
+        flows:
+          - language detector check input
+          - mask sensitive data on input
+          - red hat default prompt injection check input # RedHatAI/wolf-defender-prompt-injection
+          - red hat default safety check input           # RedHatAI/granite-guardian-hap-125m
+      output:
+        flows:
+          - mask sensitive data on output
+          - red hat default safety check output
+      config:
+        language_detector:
+          allowed_languages:
+            - en
+        sensitive_data_detection:
+          recognizers:
+            - name: "Email Regex"
+              supported_entity: "EMAIL"
+              patterns:
+                - name: "email_regex"
+                  regex: "((?!\\.)(?!.*\\.\\.)([a-zA-Z0-9_'+\\-\\.]*)[a-zA-Z0-9_+\\-]@([a-zA-Z0-9][a-zA-Z0-9\\-]*\\.)+[a-zA-Z]{2,})"
+                  score: 1
+            - name: "Passport"
+              supported_entity: "PASSPORT"
+              patterns:
+                - name: "canada_passport_regex"
+                  regex: "(\\b[A-Z]{2}[0-9]{6}\\b)"
+                  score: 1
+            - name: "Age Recognizer"
+              supported_entity: "AGE"
+              supported_language: "en"
+              patterns:
+                - name: "age_keyword"
+                  regex: "\\bage[sd]?\\s*:?\\s*(\\d{1,3})\\b"
+                  score: 1
+                - name: "year_old"
+                  regex: "\\b(\\d{1,3})[- ]year[s]?[- ]old\\b"
+                  score: 1
+                - name: "years_of_age"
+                  regex: "\\b(\\d{1,3})\\s+years?\\s+of\\s+age\\b"
+                  score: 1
+                - name: "born_in_year"
+                  regex: "\\bborn\\s+in\\s+(\\d{4})\\b"
+                  score: 1
+                - name: "turned_age"
+                  regex: "\\b(?:turned|turns|turning)\\s+(\\d{1,3})\\b"
+                  score: 1
+            - name: "Gender" # taken from ai4privacy/pii-masking-openpii-1m training data GENDER list
+              supported_entity: "GENDER"
+              supported_language: "en"
+              deny_list:
+                - "Male"
+                - "Agender"
+                - "Genderqueer"
+                - "Androgynous"
+                - "Bigender"
+                - "Genderfluid"
+                - "Female"
+                - "Non-binary"
+                - "Transgender"
+            - name: "Title Recognizer" # taken from ai4privacy/pii-masking-openpii-1m training data TITLE list
+              supported_entity: "TITLE"
+              supported_language: "en"
+              deny_list:
+                - "Amb"
+                - "Prof"
+                - "Honourable"
+                - "Mx"
+                - "Capt"
+                - "Miss"
+                - "Gov"
+                - "Eng"
+                - "Minister"
+                - "Professor"
+                - "Councillor"
+                - "Premier"
+                - "Master"
+                - "President"
+                - "Captain"
+                - "Adv"
+                - "Madame"
+                - "Notary"
+                - "Senator"
+                - "Director"
+                - "Mayor"
+                - "Pres"
+                - "Mag"
+                - "Principal"
+                - "Delegate"
+                - "Ambassador"
+                - "Governor"
+                - "Prefect"
+                - "Mrs"
+                - "Sec"
+                - "Officer"
+                - "Cllr"
+                - "Hon"
+                - "Sen"
+                - "Advocate"
+                - "Mr"
+                - "Engineer"
+                - "Min"
+                - "Doctor"
+                - "Dean"
+                - "Dr"
+                - "Mister"
+                - "Solicitor"
+                - "Judge"
+                - "Secretary"
+                - "Solicit"
+                - "Assistant"
+                - "Magistrate"
+                - "Ass"
+                - "Manager"
+                - "Ofc"
+                - "Pref"
+                - "Del"
+                - "Attorney"
+                - "Mstr"
+                - "Att"
+                - "Mayoress"
+          # curated for the AI4Privacy PII Types
+          input:
+            entities:
+              - DATE_TIME
+              - PERSON
+              - EMAIL
+              - LOCATION
+              - IP_ADDRESS
+              - PHONE_NUMBER
+              - CREDIT_CARD
+              - US_DRIVER_LICENSE
+              - US_SSN
+              - US_PASSPORT
+              - UK_DRIVING_LICENCE
+              - UK_PASSPORT
+              - UK_NINO
+              - IT_PASSPORT
+              - ES_PASSPORT
+              - IN_PASSPORT
+              - KR_PASSPORT
+              - DE_PASSPORT
+              - PASSPORT
+              - TITLE
+              - GENDER
+              - AGE
+          output:
+            entities:
+              - DATE_TIME
+              - PERSON
+              - EMAIL
+              - LOCATION
+              - IP_ADDRESS
+              - PHONE_NUMBER
+              - CREDIT_CARD
+              - US_DRIVER_LICENSE
+              - US_SSN
+              - US_PASSPORT
+              - UK_DRIVING_LICENCE
+              - UK_PASSPORT
+              - UK_NINO
+              - IT_PASSPORT
+              - ES_PASSPORT
+              - IN_PASSPORT
+              - KR_PASSPORT
+              - DE_PASSPORT
+              - PASSPORT
+              - TITLE
+              - GENDER
+              - AGE
+  rails.co: '# none'

@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metering-service
+  namespace: odh-ai-gateway-infra
+  labels:
+    app.kubernetes.io/name: metering-service
+    app.kubernetes.io/component: metering
+    app.kubernetes.io/part-of: ai-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: metering-service
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: metering-service
+        app.kubernetes.io/component: metering
+        app.kubernetes.io/part-of: ai-gateway
+    spec:
+      serviceAccountName: metering-service
+      containers:
+        - name: metering-service
+          # The image is replaced from params.env (metering-service-image).
+          image: quay.io/opendatahub/odh-ai-metering-service:odh-stable
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          args:
+            - --config-dir
+            - /etc/metering
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/metering
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: config
+          projected:
+            sources:
+              # Non-secret settings (config.yaml).
+              - configMap:
+                  name: metering-config
+              # Credentials, merged by config.Load from every *.yaml in the dir.
+              - secret:
+                  name: metering-db-config
+                  optional: true
+                  items:
+                    - key: db.yaml
+                      path: db.yaml
+              - secret:
+                  name: metering-redis-config
+                  optional: true
+                  items:
+                    - key: redis.yaml
+                      path: redis.yaml
