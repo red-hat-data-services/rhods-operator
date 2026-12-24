@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: metering-service
+  namespace: odh-ai-gateway-infra
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: metering-service
+  policyTypes:
+    - Ingress
+  ingress:
+    # Deliberately port-scoped, not peer-scoped.
+    # Port 8080 serves /health for the kubelet probes, /metrics for scraping,
+    # and the ingest/management API for in-cluster clients whose manifests
+    # this module does not own (the OTEL Collector and the MaaS clients). The
+    # kubelet is not a namespaced peer, so a namespace/pod allowlist here
+    # would silently break liveness/readiness checks on CNIs that enforce
+    # node-to-pod traffic. Tighten this rule when the probe and metrics
+    # endpoints move off the shared API port; every other port stays closed.
+    - ports:
+        - protocol: TCP
+          port: 8080
