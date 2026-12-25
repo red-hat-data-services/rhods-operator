@@ -161,6 +161,11 @@ type DeploymentNamer interface {
 	GetDeploymentName() string
 }
 
+// OperatorResourcesCustomizer can add to a module's rendered resources before deployment.
+type OperatorResourcesCustomizer interface {
+	CustomizeOperatorResources(ctx context.Context, rr *types.ReconciliationRequest) error
+}
+
 // SubmoduleCondition declares a condition type on the module CR's status
 // that the orchestrator should mirror into the DSC status as an independent
 // condition. Each mirrored condition contributes to the ModulesReady aggregate.
