@@ -1,0 +1,62 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: data-science-pipelines-operator-discovery
+rules:
+- apiGroups: [datasciencepipelinesapplications.opendatahub.io]
+  resources: [datasciencepipelinesapplications]
+  verbs: [get, list, watch]
+- apiGroups: [admissionregistration.k8s.io]
+  resources: [mutatingwebhookconfigurations, validatingwebhookconfigurations]
+  resourceNames: [pipelineversions.pipelines.kubeflow.org]
+  verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: data-science-pipelines-operator-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: data-science-pipelines-operator-discovery
+subjects:
+- kind: ServiceAccount
+  name: data-science-pipelines-operator-controller-manager
+  namespace: redhat-ods-applications
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: data-science-pipelines-operator-webhook-workload
+rules:
+- apiGroups: [apps]
+  resources: [deployments]
+  resourceNames: [data-science-pipelines-operator-controller-manager]
+  verbs: [get]
+- apiGroups: [apps]
+  resources: [deployments]
+  resourceNames: [ds-pipelines-webhook]
+  verbs: [get, update, patch, delete]
+- apiGroups: ['']
+  resources: [services, serviceaccounts]
+  resourceNames: [ds-pipelines-webhook]
+  verbs: [get, update, patch, delete]
+- apiGroups: [apps]
+  resources: [deployments]
+  verbs: [create]
+- apiGroups: ['']
+  resources: [services, serviceaccounts]
+  verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: data-science-pipelines-operator-webhook-workload
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: data-science-pipelines-operator-webhook-workload
+subjects:
+- kind: ServiceAccount
+  name: data-science-pipelines-operator-controller-manager
+  namespace: redhat-ods-applications
