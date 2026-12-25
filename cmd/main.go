@@ -118,7 +118,8 @@ var intermediateCiphers = []uint16{
 }
 
 var (
-	scheme   = runtime.NewScheme()
+	scheme = runtime.NewScheme()
+
 	setupLog = ctrl.Log.WithName("setup")
 
 	existingComponents = map[string]cr.ComponentHandler{
