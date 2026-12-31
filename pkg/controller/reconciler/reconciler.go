@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"time"
 
 	"github.com/go-logr/logr"
 	corev1 "k8s.io/api/core/v1"
@@ -60,6 +61,8 @@ type Reconciler struct {
 	Controller controller.Controller
 	Recorder   record.EventRecorder
 	Release    common.Release
+	// RequeueAfter schedules another reconcile for a successfully reconciled, active instance.
+	RequeueAfter time.Duration
 
 	name                     string
 	instanceFactory          func() (common.PlatformObject, error)
@@ -187,6 +190,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 		if err := r.apply(ctx, res); err != nil {
 			return ctrl.Result{}, err
 		}
+		return ctrl.Result{RequeueAfter: r.RequeueAfter}, nil
 	}
 
 	return ctrl.Result{}, nil

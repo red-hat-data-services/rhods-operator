@@ -52,10 +52,14 @@ var (
 	}
 
 	overlaysSourcePaths = map[common.Platform]string{
-		cluster.SelfManagedRhoai: "overlays/rhoai",
-		cluster.ManagedRhoai:     "overlays/rhoai",
+		cluster.SelfManagedRhoai: rhoaiOverlaySourcePath,
+		cluster.ManagedRhoai:     rhoaiOverlaySourcePath,
 		cluster.OpenDataHub:      "overlays/odh",
 	}
+
+	// rhoaiOverlaySourcePath is the RHOAI overlay that preferScopedRHOAIOverlay
+	// switches to the scoped variant.
+	rhoaiOverlaySourcePath = "overlays/rhoai"
 
 	conditionTypes = []string{
 		status.ConditionArgoWorkflowAvailable,

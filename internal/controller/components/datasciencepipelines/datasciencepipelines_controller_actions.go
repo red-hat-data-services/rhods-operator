@@ -101,7 +101,12 @@ func checkPreConditions(ctx context.Context, rr *odhtypes.ReconciliationRequest)
 }
 
 func initialize(_ context.Context, rr *odhtypes.ReconciliationRequest) error {
-	rr.Manifests = append(rr.Manifests, manifestPath(rr.Release.Name))
+	manifest, err := preferScopedRHOAIOverlay(manifestPath(rr.Release.Name))
+	if err != nil {
+		return err
+	}
+
+	rr.Manifests = append(rr.Manifests, manifest)
 
 	return nil
 }

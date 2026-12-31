@@ -36,6 +36,9 @@ spec:
           ports:
             - containerPort: 8443
               name: webhook
+          readinessProbe:
+            tcpSocket:
+              port: webhook
           volumeMounts:
             - mountPath: /etc/webhook/certs
               name: webhook-tls
