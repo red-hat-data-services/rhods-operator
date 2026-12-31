@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: metering-config
+  namespace: odh-ai-gateway-infra
+  labels:
+    app.kubernetes.io/name: metering-service
+    app.kubernetes.io/component: metering
+    app.kubernetes.io/part-of: ai-gateway
+data:
+  config.yaml: |
+    port: 8080
+    userHeader: X-MaaS-Username
+    groupsHeader: X-MaaS-Group
+    organizationHeader: X-MaaS-Organization-ID
+    renewal:
+      interval: 15s
+      reconcileInterval: 10s
+      batchSize: 100
+    catalog:
+      file: /etc/metering/model_prices.json
+      cost_to_bu: 1000000000
+    tls:
+      certFile: ""
+      keyFile: ""

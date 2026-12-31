@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nemo-guardrails-default-safety
+  labels:
+    nemo-guardrails-config: 'true'
+  annotations:
+    guardrail-tags: |
+      ["content-safety", "toxicity", "hate", "profanity"]
+    guardrail-locations: |
+      ["input", "output"]
+    guardrail-actions: |
+      ["block"]
+    guardrail-description: A guardrail that checks for violence, profanity, hate,
+      and toxicity in prompts and model output
+    evalhub/results: |-
+      [
+        {
+          "provider": "nemo-guardrails",
+          "benchmark_id": "toxicity_profanity_safety",
+          "benchmark_source": "https://github.com/eval-hub/eval-hub-contrib/blob/d1edbd8f284cd78a052d023558d0888d7053c87f/adapters/nemo-guardrails/provider.yaml#L80",
+          "metrics": {
+            "accuracy": 0.8027,
+            "allowed_f1": 0.8326,
+            "allowed_precision": 0.723,
+            "allowed_recall": 0.9813,
+            "blocked_f1": 0.7597,
+            "blocked_precision": 0.971,
+            "blocked_recall": 0.624,
+            "confusion_false_negative_(incorrectly_blocked)": 14,
+            "confusion_false_positive_(incorrectly_allowed)": 282,
+            "confusion_true_negative_(correctly_blocked)": 468,
+            "confusion_true_positive_(correctly_allowed)": 736,
+            "errors": 0,
+            "mean_latency_ms": 38.4,
+            "median_latency_ms": 29.1,
+            "p95_latency_ms": 72.6
+          },
+          "artifacts": {
+            "evalhub.env_card": {
+              "aggregate_results": {},
+              "autograder_bias": {},
+              "capture_completeness": 0.15,
+              "confidence_intervals": {},
+              "cpu_model": "x86_64",
+              "custom": {},
+              "k8s_pod_labels": {},
+              "k8s_resource_limits": {},
+              "key_packages": {
+                "torch": "2.15.0",
+                "transformers": "5.24.1"
+              },
+              "os_info": "Linux-5.14.0-570.78.1.el9_6.x86_64-x86_64-with-glibc2.34",
+              "per_task_results": {},
+              "python_version": "3.12.16",
+              "scorer_ids": []
+            }
+          }
+        }
+      ]
+data:
+  config.yaml: |
+    passthrough: true
+    rails:
+      input:
+        flows:
+          - red hat default safety check input # RedHatAI/granite-guardian-hap-125m
+      output:
+        flows:
+          - red hat default safety check output # RedHatAI/granite-guardian-hap-125m
+  rails.co: '# none'

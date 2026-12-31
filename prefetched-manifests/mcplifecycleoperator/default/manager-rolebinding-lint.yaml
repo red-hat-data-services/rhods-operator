@@ -1,0 +1,7 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: mcp-lifecycle-module-operator-manager-rolebinding
+  annotations:
+    ignore-check.kube-linter.io/access-to-secrets: Installing the operand RBAC requires holding its Secret read permissions.
+    ignore-check.kube-linter.io/access-to-create-pods: The module operator creates the operand Deployment and installs its workload RBAC.
