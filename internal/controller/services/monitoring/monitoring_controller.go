@@ -168,6 +168,7 @@ func (h *serviceHandler) NewReconciler(ctx context.Context, mgr ctrl.Manager) er
 		WithAction(template.NewAction(
 			template.WithDataFn(getTemplateData),
 		)).
+		WithAction(addServiceMonitorTokenFileRBAC).
 		WithAction(deploy.NewAction(
 			deploy.WithCache(),
 		)).
