@@ -8,10 +8,13 @@ import (
 	admissionregistrationv1 "k8s.io/api/admissionregistration/v1"
 	corev1 "k8s.io/api/core/v1"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	k8serr "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	k8stypes "k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/event"
+	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
@@ -58,6 +61,7 @@ func commonActions() []actions.Fn {
 		checkUpgradeGates,
 		injectModuleEnv,
 		injectPlatformConfig,
+		customizeModuleOperatorResources,
 		deploy.NewAction(
 			deploy.WithCache(),
 			deploy.WithApplyOrder(),
@@ -73,6 +77,23 @@ func commonActions() []actions.Fn {
 			),
 		),
 	}
+}
+
+func customizeModuleOperatorResources(ctx context.Context, rr *types.ReconciliationRequest) error {
+	if rr.SkipDeploy {
+		return nil
+	}
+	// Disabled modules can still have rendered resources while their CR finalizes.
+	return DefaultRegistry().ForAll(func(handler ModuleHandler, _ bool) error {
+		customizer, ok := handler.(OperatorResourcesCustomizer)
+		if !ok {
+			return nil
+		}
+		if err := customizer.CustomizeOperatorResources(ctx, rr); err != nil {
+			return fmt.Errorf("customizing rendered operator resources for module %s: %w", handler.GetName(), err)
+		}
+		return nil
+	})
 }
 
 // NewModuleReconciler creates the platform controller that reconciles the
@@ -131,6 +152,18 @@ func NewModuleReconciler(ctx context.Context, mgr ctrl.Manager) error {
 		reconciler.WithPredicates(otelCollectorWebhookPredicate()),
 	)
 
+	// AI Pipelines may be deployed before the optional monitoring namespace.
+	b = b.Watches(&corev1.Namespace{},
+		reconciler.WithEventMapper(func(ctx context.Context, obj client.Object) []reconcile.Request {
+			return monitoringNamespaceRequests(ctx, mgr.GetClient(), obj.GetName(), platformRequest)
+		}),
+		reconciler.WithPredicates(predicate.Funcs{
+			UpdateFunc:  func(event.UpdateEvent) bool { return false },
+			DeleteFunc:  func(event.DeleteEvent) bool { return false },
+			GenericFunc: func(event.GenericEvent) bool { return false },
+		}),
+	)
+
 	b = addModuleCRWatches(b)
 	b = addModuleCRDWatches(b, func(ctx context.Context, _ client.Object) []reconcile.Request {
 		return cluster.WatchDataScienceClusters(ctx, mgr.GetClient())
@@ -151,6 +184,22 @@ func NewModuleReconciler(ctx context.Context, mgr ctrl.Manager) error {
 	}
 
 	return nil
+}
+
+func monitoringNamespaceRequests(ctx context.Context, cli client.Client, name string, requests []reconcile.Request) []reconcile.Request {
+	namespace, err := cluster.MonitoringNamespace(ctx, cli)
+	if k8serr.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		logf.FromContext(ctx).V(1).Info("monitoring namespace lookup failed; reconciling modules", "error", err)
+		// Reconcile rather than losing the only creation event on a transient lookup failure.
+		return requests
+	}
+	if namespace != name {
+		return nil
+	}
+	return requests
 }
 
 // addModuleCRDWatches registers a non-dynamic watch on CustomResourceDefinition

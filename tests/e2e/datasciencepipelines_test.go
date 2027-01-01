@@ -5,11 +5,15 @@ import (
 
 	operatorv1 "github.com/openshift/api/operator/v1"
 	"github.com/stretchr/testify/require"
+	authorizationv1 "k8s.io/api/authorization/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/types"
 
 	componentApi "github.com/opendatahub-io/opendatahub-operator/v2/api/components/v1alpha1"
 	aipipelinesModule "github.com/opendatahub-io/opendatahub-operator/v2/internal/controller/modules/aipipelines"
 	"github.com/opendatahub-io/opendatahub-operator/v2/internal/controller/status"
+	"github.com/opendatahub-io/opendatahub-operator/v2/pkg/cluster"
 	"github.com/opendatahub-io/opendatahub-operator/v2/pkg/cluster/gvk"
 	"github.com/opendatahub-io/opendatahub-operator/v2/pkg/utils/test/matchers/jq"
 	"github.com/opendatahub-io/opendatahub-operator/v2/pkg/utils/test/testf"
@@ -36,6 +40,7 @@ func aiPipelinesTestSuite(t *testing.T) {
 		{"Validate component enabled", componentCtx.ValidateComponentEnabled},
 		{"Validate module enabled", componentCtx.ValidateModuleEnabled},
 		{"Validate component conditions", componentCtx.ValidateConditions},
+		{"Validate COO ServiceMonitor access", componentCtx.ValidateCOOServiceMonitorAccess},
 		{"Validate operands have OwnerReferences", componentCtx.ValidateOperandsOwnerReferences},
 		{"Validate update operand resources", componentCtx.ValidateUpdateDeploymentResources},
 		{"Validate component releases", componentCtx.ValidateComponentReleases},
@@ -48,6 +53,62 @@ func aiPipelinesTestSuite(t *testing.T) {
 
 	// Run the test suite.
 	RunTestCases(t, testCases)
+}
+
+func (tc *DataSciencePipelinesTestCtx) ValidateCOOServiceMonitorAccess(t *testing.T) {
+	t.Helper()
+	skipUnless(t, Tier2)
+
+	hasCRD, err := cluster.HasCRD(tc.Context(), tc.Client(), gvk.ServiceMonitor)
+	require.NoError(t, err)
+	if !hasCRD || tc.MonitoringNamespace == "" {
+		t.Skip("RHOBS monitoring is not configured")
+	}
+	exists, err := cluster.NamespaceExists(tc.Context(), tc.Client(), tc.MonitoringNamespace)
+	require.NoError(t, err)
+	if !exists {
+		t.Skip("monitoring namespace is not installed")
+	}
+
+	const monitor = "data-science-pipelines-operator-rhoai-service-monitor"
+	tc.EnsureResourceExists(WithMinimalObject(gvk.ServiceMonitor, types.NamespacedName{
+		Namespace: tc.MonitoringNamespace, Name: monitor,
+	}))
+	deployment := tc.EnsureResourceExists(WithMinimalObject(gvk.Deployment, types.NamespacedName{
+		Namespace: tc.AppsNamespace, Name: aipipelinesModule.ControllerDeploymentName,
+	}))
+	account, _, err := unstructured.NestedString(deployment.Object, "spec", "template", "spec", "serviceAccountName")
+	require.NoError(t, err)
+	require.NotEmpty(t, account)
+
+	for _, check := range []struct {
+		namespace   string
+		name        string
+		verb        string
+		subresource string
+		allowed     bool
+	}{
+		{namespace: tc.MonitoringNamespace, verb: "create", subresource: "bearertokenfile", allowed: true},
+		{namespace: tc.MonitoringNamespace, name: monitor, verb: "update", subresource: "bearertokenfile", allowed: true},
+		{namespace: tc.MonitoringNamespace, name: monitor, verb: "delete", subresource: "crossnamespace", allowed: true},
+		{namespace: tc.MonitoringNamespace, name: "unrelated-monitor", verb: "update", subresource: "bearertokenfile"},
+		{namespace: metav1.NamespaceSystem, verb: "create", subresource: "bearertokenfile"},
+	} {
+		review := &authorizationv1.SubjectAccessReview{Spec: authorizationv1.SubjectAccessReviewSpec{
+			User:   "system:serviceaccount:" + tc.AppsNamespace + ":" + account,
+			Groups: []string{"system:serviceaccounts", "system:serviceaccounts:" + tc.AppsNamespace, "system:authenticated"},
+			ResourceAttributes: &authorizationv1.ResourceAttributes{
+				Group:       "authorization.observability.openshift.io",
+				Resource:    "servicemonitors",
+				Subresource: check.subresource,
+				Verb:        check.verb,
+				Namespace:   check.namespace,
+				Name:        check.name,
+			},
+		}}
+		require.NoError(t, tc.Client().Create(tc.Context(), review))
+		require.Equal(t, check.allowed, review.Status.Allowed, "%s %s in %s (%s)", check.verb, check.subresource, check.namespace, check.name)
+	}
 }
 
 // ValidateUpdateDeploymentResources verifies that the AI Pipelines module
