@@ -1,0 +1,32 @@
+apiVersion: config.opendatahub.io/v1alpha1
+kind: PlatformModuleDefinition
+metadata:
+  name: aihub
+spec:
+  instance:
+    name: default-aihub
+    type:
+      group: components.platform.opendatahub.io
+      version: v1alpha1
+      kind: AIHub
+  manifests:
+    format: kustomize
+    kustomize:
+      path: ../overlays/aihub
+  relatedImages:
+    - RELATED_IMAGE_ODH_MODEL_REGISTRY_OPERATOR_IMAGE
+    - RELATED_IMAGE_ODH_MODEL_REGISTRY_IMAGE
+    - RELATED_IMAGE_POSTGRESQL_16_IMAGE
+    - RELATED_IMAGE_ODH_KUBE_RBAC_PROXY_IMAGE
+    - RELATED_IMAGE_ODH_MODEL_METADATA_COLLECTION_IMAGE
+    - RELATED_IMAGE_ODH_MODEL_PERFORMANCE_DATA_IMAGE
+    - RELATED_IMAGE_ODH_MODEL_REGISTRY_JOB_ASYNC_UPLOAD_IMAGE
+  controller:
+    deployment:
+      name: aihub-controller-manager
+      container:
+        name: manager
+        # The pipeline resolves this token to the PR Snapshot image digest.
+        # For standalone runs, supply a digest-pinned operator image for this
+        # key in the resolved image inputs.
+        image: '{{RELATED_IMAGE_ODH_MODEL_REGISTRY_OPERATOR_IMAGE}}'

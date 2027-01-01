@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openshift-lws-operator
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: openshift-lws-operator
+  template:
+    metadata:
+      labels:
+        name: openshift-lws-operator
+      namespace: {{ .Values.namespace }}
+    spec:
+      containers:
+        - args:
+            - operator
+          command:
+            - lws-operator
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: OPERATOR_NAME
+              value: openshift-lws-operator
+            - name: RELATED_IMAGE_OPERAND_IMAGE
+              value: registry.redhat.io/leader-worker-set/lws-rhel9@sha256:4a90a1941bd69574fcac033d2e4befc657491a702f6e621927f70720cbe73111
+          image: registry.redhat.io/leader-worker-set/lws-rhel9-operator@sha256:47449a87393bf86bcea62263956720bc7722297745cf19d41883c8e92ab46a8a
+          imagePullPolicy: Always
+          name: openshift-lws-operator
+          ports:
+            - containerPort: 8443
+              name: metrics
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - mountPath: /tmp
+              name: tmp
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: openshift-lws-operator
+      volumes:
+        - emptyDir: {}
+          name: tmp
