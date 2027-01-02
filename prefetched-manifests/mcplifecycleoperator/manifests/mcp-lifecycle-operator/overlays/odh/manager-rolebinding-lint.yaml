@@ -1,0 +1,7 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: manager-rolebinding
+  annotations:
+    ignore-check.kube-linter.io/access-to-secrets: The MCPServer controller reads referenced Secrets for configuration and TLS.
+    ignore-check.kube-linter.io/access-to-create-pods: The MCPServer controller creates workload Deployments, which create Pods.

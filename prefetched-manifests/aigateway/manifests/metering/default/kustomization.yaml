@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../manager
+  - ../config
+  - ../monitoring
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: metering-service
+      app.kubernetes.io/component: metering
+      app.kubernetes.io/part-of: ai-gateway
+
+configMapGenerator:
+  # Stable name: the Deployment image is wired from this ConfigMap below.
+  - name: metering-parameters
+    namespace: odh-ai-gateway-infra
+    envs:
+      - params.env
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+replacements:
+  - source:
+      kind: ConfigMap
+      name: metering-parameters
+      fieldPath: data.metering-service-image
+    targets:
+      - select:
+          kind: Deployment
+          name: metering-service
+        fieldPaths:
+          - spec.template.spec.containers.[name=metering-service].image
